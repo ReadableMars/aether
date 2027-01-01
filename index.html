@@ -17,7 +17,7 @@
     <header class="nav-bar">
       <div class="nav-top-row">
         <div class="nav-brand-group">
-          <div class="brand-mark" title="Aether v3.1.0 — Unified Smart Auto Suite for After Effects">
+          <div class="brand-mark" data-i18n-title="header.brandTitle" title="Aether v3.1.0 — Unified Smart Auto Suite for After Effects">
             <span class="brand-glyph" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -52,7 +52,12 @@
         </div>
 
         <div class="nav-actions">
-          <button id="btnHeaderPurge" type="button" class="icon-btn glass-icon icon-btn-purge" title="Purge All Memory &amp; Disk Cache (Shift+Click: Image Cache Only)" aria-label="Purge Cache">
+          <div class="lang-switch-pill" role="group" data-i18n-title="header.langTitle" title="Switch UI Language (EN / TR)" aria-label="Language">
+            <button id="btnLangEN" type="button" class="lang-btn active" aria-pressed="true">EN</button>
+            <button id="btnLangTR" type="button" class="lang-btn" aria-pressed="false">TR</button>
+          </div>
+
+          <button id="btnHeaderPurge" type="button" class="icon-btn glass-icon icon-btn-purge" data-i18n-title="header.purgeTitle" title="Purge All Memory &amp; Disk Cache (Shift+Click: Image Cache Only)" aria-label="Purge Cache">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3.2 5.8h9.6l-.9 7.7H4.1l-.9-7.7z" />
               <path d="M6 5.8V3.6A1.4 1.4 0 0 1 7.4 2.2h1.2A1.4 1.4 0 0 1 10 3.6v2.2" />
@@ -60,7 +65,7 @@
             </svg>
           </button>
 
-          <button id="btnOpenSettings" type="button" class="icon-btn glass-icon" title="Aether Settings &amp; Marker Colors" aria-label="Settings">
+          <button id="btnOpenSettings" type="button" class="icon-btn glass-icon" data-i18n-title="header.settingsTitle" title="Aether Settings &amp; Marker Colors" aria-label="Settings">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="8" cy="8" r="2.2" />
               <path d="M13.2 8a5.2 5.2 0 0 0-.08-.9l1.38-1.08-1.2-2.08-1.64.52a5.2 5.2 0 0 0-1.56-.9L9.8 1.9H7.4l-.3 1.66a5.2 5.2 0 0 0-1.56.9l-1.64-.52-1.2 2.08 1.38 1.08a5.4 5.4 0 0 0 0 1.8L2.7 9.98l1.2 2.08 1.64-.52c.47.38 1 .68 1.56.9l.3 1.66h2.4l.3-1.66c.56-.22 1.09-.52 1.56-.9l1.64.52 1.2-2.08-1.38-1.08c.05-.3.08-.6.08-.9z" />
@@ -71,13 +76,13 @@
 
       <div id="mainTabBar" class="tab-switch glass-pill" role="tablist" aria-label="Aether Views">
         <span id="tabSlider" class="tab-slider" aria-hidden="true"></span>
-        <button id="btnTabAuto" type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="auto">Auto</button>
-        <button id="btnTabHub" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hub">Hub</button>
-        <button id="btnTabFlow" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flow">Flow</button>
-        <button id="btnTabBeats" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beats">Beats</button>
-        <button id="btnTabMotion" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="motion">Motion</button>
-        <button id="btnTabStyle" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="style">Style</button>
-        <button id="btnTabTools" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools">Tools</button>
+        <button id="btnTabAuto" type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="auto" data-i18n="tab.auto">Auto</button>
+        <button id="btnTabHub" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hub" data-i18n="tab.hub">Hub</button>
+        <button id="btnTabFlow" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flow" data-i18n="tab.flow">Flow</button>
+        <button id="btnTabBeats" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beats" data-i18n="tab.beats">Beats</button>
+        <button id="btnTabMotion" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="motion" data-i18n="tab.motion">Motion</button>
+        <button id="btnTabStyle" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="style" data-i18n="tab.style">Style</button>
+        <button id="btnTabTools" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="tab.tools">Tools</button>
       </div>
     </header>
 
@@ -87,11 +92,11 @@
         <div class="glass-card panel-card auto-hero-card">
           <div class="card-head">
             <span class="acc-title">
-              <span>Smart Auto Engine</span>
+              <span data-i18n="auto.title">Smart Auto Engine</span>
             </span>
             <div class="card-head-right">
-              <span id="txtAutoV2CompMeta" class="engine-pill">Ready</span>
-              <button id="btnAutoV2Scan" type="button" class="icon-btn icon-btn-sm" title="Refresh active composition clips &amp; audio">↻</button>
+              <span id="txtAutoV2CompMeta" class="engine-pill" data-i18n="auto.ready">Ready</span>
+              <button id="btnAutoV2Scan" type="button" class="icon-btn icon-btn-sm" data-i18n-title="auto.scanTitle" title="Refresh active composition clips &amp; audio">↻</button>
             </div>
           </div>
 
@@ -100,68 +105,68 @@
             <div class="auto-media-box">
               <div class="auto-media-grid">
                 <label class="vel-field">
-                  <span class="opt-label">Intro Clip</span>
+                  <span class="opt-label" data-i18n="auto.introClip">Intro Clip</span>
                   <select id="selAutoV2Intro" class="glass-select" aria-label="Intro Clip">
-                    <option value="auto" selected>Auto-Detect (Smart)</option>
-                    <option value="none">None (Edit Only)</option>
+                    <option value="auto" selected data-i18n="auto.autoDetectSmart">Auto-Detect (Smart)</option>
+                    <option value="none" data-i18n="auto.noneEditOnly">None (Edit Only)</option>
                   </select>
                 </label>
                 <label class="vel-field">
-                  <span class="opt-label">Song</span>
+                  <span class="opt-label" data-i18n="auto.song">Song</span>
                   <select id="selAutoV2Song" class="glass-select" aria-label="Song Audio Track">
-                    <option value="auto" selected>Auto-Detect</option>
+                    <option value="auto" selected data-i18n="auto.autoDetect">Auto-Detect</option>
                   </select>
                 </label>
               </div>
               <div class="auto-media-subrow">
                 <label class="auto-audio-field" for="selAutoV2IntroAudio">
-                  <span class="opt-label">Intro Audio</span>
+                  <span class="opt-label" data-i18n="auto.introAudio">Intro Audio</span>
                   <select id="selAutoV2IntroAudio" class="glass-select auto-audio-select" aria-label="Intro Audio Handling">
-                    <option value="keep_duck" selected>Keep Dialogue + Duck Song</option>
-                    <option value="mute">Mute Intro</option>
-                    <option value="isolate_vocals">Isolate Vocals</option>
+                    <option value="keep_duck" selected data-i18n="auto.keepDuck">Keep Dialogue + Duck Song</option>
+                    <option value="mute" data-i18n="auto.muteIntro">Mute Intro</option>
+                    <option value="isolate_vocals" data-i18n="auto.isolateVocals">Isolate Vocals</option>
                   </select>
                 </label>
-                <button id="btnAutoV2ScanInline" type="button" class="icon-btn icon-btn-sm" title="Refresh active composition clips &amp; audio">↻</button>
+                <button id="btnAutoV2ScanInline" type="button" class="icon-btn icon-btn-sm" data-i18n-title="auto.scanTitle" title="Refresh active composition clips &amp; audio">↻</button>
               </div>
-              <div id="txtAutoV2IntroBadge" class="auto-intro-badge">Intro: Scanning composition…</div>
+              <div id="txtAutoV2IntroBadge" class="auto-intro-badge" data-i18n="auto.introScanning">Intro: Scanning composition…</div>
             </div>
 
             <!-- 3 Independent Modes -->
             <div class="field-block">
-              <span class="opt-label">Mode</span>
+              <span class="opt-label" data-i18n="auto.mode">Mode</span>
               <div id="autoV2ModeBar" class="segmented segmented-pill" role="tablist" aria-label="Auto Edit Mode">
-                <button id="btnAutoModeFull" type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="full">Full Auto</button>
-                <button id="btnAutoModeIntro" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="intro_only">Auto Intro</button>
-                <button id="btnAutoModeEdit" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="edit_only">Edit Only</button>
+                <button id="btnAutoModeFull" type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="full" data-i18n="auto.modeFull">Full Auto</button>
+                <button id="btnAutoModeIntro" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="intro_only" data-i18n="auto.modeIntro">Auto Intro</button>
+                <button id="btnAutoModeEdit" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="edit_only" data-i18n="auto.modeEdit">Edit Only</button>
               </div>
             </div>
 
             <!-- Contextual Start Anchor (Edit Only Mode) -->
             <div id="autoV2AnchorRow" class="field-block hidden">
-              <span class="opt-label">Start Anchor <span class="head-sub">(preserves layers before anchor)</span></span>
+              <span class="opt-label"><span data-i18n="auto.startAnchor">Start Anchor</span> <span class="head-sub" data-i18n="auto.anchorSub">(preserves layers before anchor)</span></span>
               <div class="segmented segmented-pill" role="group" aria-label="Edit Only Start Anchor">
-                <button id="btnAutoAnchorIntroEnd" type="button" class="seg-btn active" data-anchor="auto_intro_end">Auto Intro End</button>
-                <button id="btnAutoAnchorCTI" type="button" class="seg-btn" data-anchor="cti">Playhead (CTI)</button>
+                <button id="btnAutoAnchorIntroEnd" type="button" class="seg-btn active" data-anchor="auto_intro_end" data-i18n="auto.anchorIntroEnd">Auto Intro End</button>
+                <button id="btnAutoAnchorCTI" type="button" class="seg-btn" data-anchor="cti" data-i18n="auto.anchorCTI">Playhead (CTI)</button>
                 <button id="btnAutoAnchorZero" type="button" class="seg-btn" data-anchor="zero">0.0s</button>
               </div>
             </div>
 
             <!-- Unified Smart Profile Selector (Auto Default + 2 Lightweight Bias Overrides) -->
             <div class="field-block">
-              <span class="opt-label">Profil</span>
-              <div class="style-pill-grid style-pill-grid-3 profile-pill-grid" role="group" aria-label="Smart Auto Profil">
+              <span class="opt-label" data-i18n="auto.profile">Profile</span>
+              <div class="style-pill-grid style-pill-grid-3 profile-pill-grid" role="group" aria-label="Smart Auto Profile">
                 <button id="btnAutoProfileAuto" type="button" class="style-pill-btn profile-pill-auto active" data-profile="auto">
-                  <span class="style-pill-title">✨ Otomatik (Akıllı)</span>
-                  <span class="style-pill-sub">Klip &amp; Şarkı Analizi</span>
+                  <span class="style-pill-title" data-i18n="auto.profileAutoTitle">✨ Auto (Smart)</span>
+                  <span class="style-pill-sub" data-i18n="auto.profileAutoSub">Clip &amp; Song Analysis</span>
                 </button>
                 <button id="btnAutoProfileManga" type="button" class="style-pill-btn" data-profile="manga_brutal">
-                  <span class="style-pill-title">🩸 Manga / Sert</span>
-                  <span class="style-pill-sub">Brutal Geometric</span>
+                  <span class="style-pill-title" data-i18n="auto.profileMangaTitle">🩸 Manga / Hard</span>
+                  <span class="style-pill-sub" data-i18n="auto.profileMangaSub">Brutal Geometric</span>
                 </button>
                 <button id="btnAutoProfileAnime" type="button" class="style-pill-btn" data-profile="anime_kinetic">
-                  <span class="style-pill-title">🌊 Anime / Akıcı</span>
-                  <span class="style-pill-sub">Kinetic Flow</span>
+                  <span class="style-pill-title" data-i18n="auto.profileAnimeTitle">🌊 Anime / Smooth</span>
+                  <span class="style-pill-sub" data-i18n="auto.profileAnimeSub">Kinetic Flow</span>
                 </button>
               </div>
             </div>
@@ -169,39 +174,39 @@
             <!-- Live Smart Analysis & Chosen Profile Decision Banner -->
             <div id="autoSmartDecisionCard" class="smart-decision-card" aria-live="polite">
               <div class="smart-decision-head">
-                <span class="smart-decision-kicker">Akıllı Analiz · Seçilen Profil</span>
-                <span id="txtAutoDecisionProfile" class="smart-decision-profile-pill">Otomatik Bekleniyor</span>
+                <span class="smart-decision-kicker" data-i18n="auto.decisionKicker">Smart Analysis · Chosen Profile</span>
+                <span id="txtAutoDecisionProfile" class="smart-decision-profile-pill" data-i18n="auto.decisionWaiting">Waiting for Auto</span>
               </div>
-              <div id="txtAutoDecisionMedia" class="smart-decision-media">Algılanan Medya: Aktif comp taranıyor…</div>
+              <div id="txtAutoDecisionMedia" class="smart-decision-media" data-i18n="auto.decisionScanning">Detected Media: Scanning active comp…</div>
               <div id="txtAutoDecisionRecipe" class="smart-decision-chips"></div>
             </div>
 
             <!-- Sub-Bass Drop Time Control + Core Quick Toggles (Dynamic CC, Auto SFX, Card Outro) -->
             <div class="auto-drop-row">
               <label class="auto-drop-field" for="inpAutoV2DropTime">
-                <span class="opt-label">Drop Time (s)</span>
-                <input type="number" id="inpAutoV2DropTime" class="glass-input auto-drop-input" min="0" max="60" step="0.01" placeholder="Auto DSP" title="Auto-detected sub-bass drop timestamp (editable)" />
+                <span class="opt-label" data-i18n="auto.dropTime">Drop Time (s)</span>
+                <input type="number" id="inpAutoV2DropTime" class="glass-input auto-drop-input" min="0" max="60" step="0.01" data-i18n-placeholder="auto.dropPlaceholder" placeholder="Auto DSP" data-i18n-title="auto.dropTitle" title="Auto-detected sub-bass drop timestamp (editable)" />
               </label>
-              <button id="btnAutoV2DropCTI" type="button" class="mini-btn" title="Set Drop Time from current After Effects Playhead (CTI)">Set from CTI</button>
-              <button id="btnAutoV2DropReset" type="button" class="mini-btn" title="Reset to automatic sub-bass DSP detection">Auto</button>
+              <button id="btnAutoV2DropCTI" type="button" class="mini-btn" data-i18n="auto.setFromCTI" data-i18n-title="auto.setFromCTITitle" title="Set Drop Time from current After Effects Playhead (CTI)">Set from CTI</button>
+              <button id="btnAutoV2DropReset" type="button" class="mini-btn" data-i18n="auto.autoBtn" data-i18n-title="auto.dropResetTitle" title="Reset to automatic sub-bass DSP detection">Auto</button>
             </div>
 
             <div class="auto-quick-toggles">
               <label class="toggle-pill toggle-pill-sm" title="3-Phase Dynamic CC Arc starting cleanly at Intro End (Dark Rim → Mood Shift → High-Key Bloom)">
                 <input type="checkbox" id="chkAutoV2DynamicCC" checked />
-                <span>Dynamic CC</span>
+                <span data-i18n="auto.dynamicCC">Dynamic CC</span>
               </label>
               <label class="toggle-pill toggle-pill-sm" title="Automatically place peak-aligned Risers, Drop Boom, Whooshes, Glitches &amp; Hits (zero SFX during spoken intro)">
                 <input type="checkbox" id="chkAutoV2SFX" checked />
-                <span>Auto SFX</span>
+                <span data-i18n="auto.autoSFX">Auto SFX</span>
               </label>
               <label class="toggle-pill toggle-pill-sm" title="Spinning White Card Slam → 2f flash → smooth decay to pure black outro">
                 <input type="checkbox" id="chkAutoV2CardOutro" checked />
-                <span>Card Outro</span>
+                <span data-i18n="auto.cardOutro">Card Outro</span>
               </label>
-              <label class="toggle-pill toggle-pill-sm" title="Intro konuşmasını Whisper ile altyazılandır (Varsayılan KAPALI — gömülü altyazılı introlarda çakışmayı önler)">
+              <label class="toggle-pill toggle-pill-sm" data-i18n-title="auto.introCaptionsTitle" title="Transcribe intro dialogue with Whisper (Default OFF — avoids overlapping baked-in subtitles)">
                 <input type="checkbox" id="chkAutoV2Captions" />
-                <span>Intro Altyazı (Whisper)</span>
+                <span data-i18n="auto.introCaptions">Intro Captions (Whisper)</span>
               </label>
             </div>
 
@@ -209,15 +214,15 @@
             <div class="cta-row">
               <button id="btnAutoV2Run" type="button" class="btn btn-primary btn-lg">
                 <span class="btn-spinner hidden" id="autoV2Spinner"></span>
-                <span id="txtAutoV2RunLabel">Build Smart Auto</span>
+                <span id="txtAutoV2RunLabel" data-i18n="auto.buildBtn">Build Smart Auto</span>
               </button>
-              <button id="btnAutoV2Clear" type="button" class="btn btn-ghost" title="Remove all Aether_* layers &amp; restore raw source clips">Clear Auto</button>
+              <button id="btnAutoV2Clear" type="button" class="btn btn-ghost" data-i18n="auto.clearBtn" data-i18n-title="auto.clearTitle" title="Remove all Aether_* layers &amp; restore raw source clips">Clear Auto</button>
             </div>
 
             <!-- Live Progress / Summary Banner -->
             <div id="autoV2ProgressBox" class="auto-progress-box hidden">
               <div class="auto-progress-top">
-                <span id="txtAutoV2Progress" class="summary-main">Preparing timeline…</span>
+                <span id="txtAutoV2Progress" class="summary-main" data-i18n="auto.preparing">Preparing timeline…</span>
                 <span id="txtAutoV2Pct" class="slider-val">0%</span>
               </div>
               <div class="progress-track">
@@ -229,79 +234,79 @@
             <!-- Collapsed Advanced Drawer -->
             <details id="autoV2Advanced" class="glass-accordion inner-accordion">
               <summary class="accordion-head">
-                <span>Advanced Options</span>
+                <span data-i18n="auto.advanced">Advanced Options</span>
               </summary>
               <div class="accordion-body">
                 <div class="auto-adv-grid">
                   <label class="vel-field">
-                    <span class="opt-label">Target Cuts</span>
+                    <span class="opt-label" data-i18n="auto.targetCuts">Target Cuts</span>
                     <input type="number" id="inpAutoV2MaxCuts" class="glass-input" min="6" max="42" step="1" value="26" />
                   </label>
                   <label class="vel-field">
-                    <span class="opt-label">Max Sec (≤35)</span>
+                    <span class="opt-label" data-i18n="auto.maxSec">Max Sec (≤35)</span>
                     <input type="number" id="inpAutoV2MaxSec" class="glass-input" min="8" max="40" step="1" value="35" />
                   </label>
                 </div>
 
                 <div class="auto-adv-grid">
                   <label class="vel-field">
-                    <span class="opt-label">Intro Style</span>
+                    <span class="opt-label" data-i18n="auto.introStyle">Intro Style</span>
                     <select id="selAutoV2IntroStyle" class="glass-select" aria-label="Intro Style">
-                      <option value="natural" selected>Keep Intro Natural (Default)</option>
-                      <option value="cinematic">Cinematic + Tilt Build</option>
-                      <option value="rapid_hook">Rapid Hook Slideshow (0.45s)</option>
+                      <option value="natural" selected data-i18n="auto.introNatural">Keep Intro Natural (Default)</option>
+                      <option value="cinematic" data-i18n="auto.introCinematic">Cinematic + Tilt Build</option>
+                      <option value="rapid_hook" data-i18n="auto.introRapid">Rapid Hook Slideshow (0.45s)</option>
                     </select>
                   </label>
                   <label class="vel-field">
-                    <span class="opt-label">Drop Hook Title</span>
-                    <input type="text" id="inpAutoV2DropHook" class="glass-input" maxlength="32" placeholder="Optional Serif Hook…" />
+                    <span class="opt-label" data-i18n="auto.dropHook">Drop Hook Title</span>
+                    <input type="text" id="inpAutoV2DropHook" class="glass-input" maxlength="32" data-i18n-placeholder="auto.dropHookPlaceholder" placeholder="Optional Serif Hook…" />
                   </label>
                 </div>
 
                 <div class="auto-toggles-grid">
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2NoRepeat" checked />
-                    <span>No Repeat</span>
+                    <span data-i18n="auto.noRepeat">No Repeat</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2Zoom" checked />
-                    <span>Zoom Adj</span>
+                    <span data-i18n="auto.zoomAdj">Zoom Adj</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2FX" checked />
-                    <span>FX Trans</span>
+                    <span data-i18n="auto.fxTrans">FX Trans</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2Shake" checked />
-                    <span>Beat Shake</span>
+                    <span data-i18n="auto.beatShake">Beat Shake</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2CC" checked />
-                    <span>Pro CC</span>
+                    <span data-i18n="auto.proCC">Pro CC</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2TiltRamp" checked />
-                    <span>Pre-Drop Tilt</span>
+                    <span data-i18n="auto.preDropTilt">Pre-Drop Tilt</span>
                   </label>
                   <label class="toggle-pill toggle-pill-sm">
                     <input type="checkbox" id="chkAutoV2Twixtor" checked />
-                    <span>Twixtor Vel</span>
+                    <span data-i18n="auto.twixtorVel">Twixtor Vel</span>
                   </label>
                 </div>
 
                 <div class="auto-adv-grid">
                   <label class="vel-field">
-                    <span class="opt-label">Speech Lang</span>
+                    <span class="opt-label" data-i18n="auto.speechLang">Speech Lang</span>
                     <select id="selAutoV2Lang" class="glass-select" aria-label="Speech Recognition Language">
-                      <option value="auto" selected>Auto Detect</option>
-                      <option value="en">English</option>
-                      <option value="ja">Japanese</option>
-                      <option value="tr">Turkish</option>
+                      <option value="auto" selected data-i18n="auto.langAuto">Auto Detect</option>
+                      <option value="en" data-i18n="auto.langEn">English</option>
+                      <option value="ja" data-i18n="auto.langJa">Japanese</option>
+                      <option value="tr" data-i18n="auto.langTr">Turkish</option>
                     </select>
                   </label>
                   <label class="vel-field">
-                    <span class="opt-label">STT Key (Optional)</span>
-                    <input type="password" id="inpAutoV2ApiKey" class="glass-input" placeholder="Local Whisper default" autocomplete="off" />
+                    <span class="opt-label" data-i18n="auto.sttKey">STT Key (Optional)</span>
+                    <input type="password" id="inpAutoV2ApiKey" class="glass-input" data-i18n-placeholder="auto.sttPlaceholder" placeholder="Local Whisper default" autocomplete="off" />
                   </label>
                 </div>
               </div>
@@ -316,30 +321,30 @@
           <!-- Sleek 1-Row Quick Create -->
           <div class="glass-card panel-card">
             <div class="card-head">
-              <span>Quick Create</span>
-              <span class="head-sub">Trimmed to selection / work area</span>
+              <span data-i18n="hub.quickCreate">Quick Create</span>
+              <span class="head-sub" data-i18n="hub.trimmedSub">Trimmed to selection / work area</span>
             </div>
             <div class="card-body card-body-compact">
               <div class="create-row-5">
                 <button id="btnCreateAdj" type="button" class="tile-btn tile-compact" title="Create Adjustment Layer">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5z" fill="currentColor" fill-opacity="0.32"/></svg>
-                  <span>Adj</span>
+                  <span data-i18n="hub.adj">Adj</span>
                 </button>
                 <button id="btnCreateNull" type="button" class="tile-btn tile-compact" title="Create Null Object">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="3" y="3" width="10" height="10" rx="2" stroke-dasharray="2.4 2"/></svg>
-                  <span>Null</span>
+                  <span data-i18n="hub.null">Null</span>
                 </button>
                 <button id="btnCreateSolid" type="button" class="tile-btn tile-compact" title="Create Dark Solid">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="2.8" y="2.8" width="10.4" height="10.4" rx="2.2" fill="currentColor" fill-opacity="0.22"/></svg>
-                  <span>Solid</span>
+                  <span data-i18n="hub.solid">Solid</span>
                 </button>
                 <button id="btnCreateText" type="button" class="tile-btn tile-compact" title="Create Centered Text Layer">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5h9M8 3.5v9M6 12.5h4"/></svg>
-                  <span>Text</span>
+                  <span data-i18n="hub.text">Text</span>
                 </button>
                 <button id="btnCreateNullParent" type="button" class="tile-btn tile-compact tile-accent" title="Create Null at selected center &amp; parent selected layers">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/><rect x="8.5" y="8.5" width="5" height="5" rx="1.2"/><path d="M8 5.2h2.2a1 1 0 0 1 1 1V8.5"/></svg>
-                  <span>Parent</span>
+                  <span data-i18n="hub.parent">Parent</span>
                 </button>
               </div>
             </div>
@@ -348,9 +353,9 @@
           <!-- Sleek 4-Tile Layer Ops + Compact Flags Strip -->
           <div class="glass-card panel-card">
             <div class="card-head">
-              <span>Layer Ops</span>
+              <span data-i18n="hub.layerOps">Layer Ops</span>
               <div class="seq-inline" title="Sequence selected layers back-to-back with overlap frames">
-                <button id="btnOpSequence" type="button" class="mini-pill" title="Sequence selected layers with overlap">Sequence</button>
+                <button id="btnOpSequence" type="button" class="mini-pill" data-i18n="hub.sequence" title="Sequence selected layers with overlap">Sequence</button>
                 <input type="number" id="inpSeqOverlap" class="mini-num-input" min="0" max="120" step="1" value="0" aria-label="Sequence Overlap Frames" />
                 <span class="head-sub">f</span>
               </div>
@@ -359,27 +364,27 @@
               <div class="ops-row-4">
                 <button id="btnOpFitFill" type="button" class="tile-btn tile-compact" title="Cover-scale selected layer(s) to comp">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
-                  <span>Fit</span>
+                  <span data-i18n="hub.fit">Fit</span>
                 </button>
                 <button id="btnOpSplitCTI" type="button" class="tile-btn tile-compact" title="Split selected layer(s) at CTI">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M8 2v12"/><path d="M2.5 5.5h3v5h-3zM10.5 5.5h3v5h-3z"/></svg>
-                  <span>Split</span>
+                  <span data-i18n="hub.split">Split</span>
                 </button>
                 <button id="btnOpMotionTile" type="button" class="tile-btn tile-compact" title="1-Click Motion Tile (200% + Mirror Edges)">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="2.5" y="2.5" width="11" height="11" rx="1.6"/><path d="M8 2.5v11M2.5 8h11"/></svg>
-                  <span>Tile</span>
+                  <span data-i18n="hub.tile">Tile</span>
                 </button>
                 <button id="btnOpReverse" type="button" class="tile-btn tile-compact" title="Reverse selected layer(s) in-place">
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 4.5L7 8l4.5 3.5v-7z"/><path d="M5 4.5v7"/></svg>
-                  <span>Reverse</span>
+                  <span data-i18n="hub.reverse">Reverse</span>
                 </button>
               </div>
 
               <div class="flags-strip" role="group" aria-label="Layer Flags">
-                <button id="btnFlagMoBlur" type="button" class="mini-pill" title="Toggle Motion Blur">MoBlur</button>
-                <button id="btnFlagFrameBlend" type="button" class="mini-pill" title="Toggle Pixel Motion Frame Blending">Blend</button>
+                <button id="btnFlagMoBlur" type="button" class="mini-pill" data-i18n="hub.moblur" title="Toggle Motion Blur">MoBlur</button>
+                <button id="btnFlagFrameBlend" type="button" class="mini-pill" data-i18n="hub.blend" title="Toggle Pixel Motion Frame Blending">Blend</button>
                 <button id="btnFlag3D" type="button" class="mini-pill" title="Toggle 3D Layer switch">3D</button>
-                <button id="btnFlagTimeRemap" type="button" class="mini-pill" title="Toggle Time Remapping">Remap</button>
+                <button id="btnFlagTimeRemap" type="button" class="mini-pill" data-i18n="hub.remap" title="Toggle Time Remapping">Remap</button>
               </div>
             </div>
           </div>
@@ -389,26 +394,26 @@
             <summary class="accordion-head">
               <span class="acc-title">
                 <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-6 4.5-8 6-8s2.5 4 6 4"/></svg>
-                <span>Velocity · HyperSpeed</span>
+                <span data-i18n="hub.velTitle">Velocity · HyperSpeed</span>
               </span>
-              <span class="engine-pill">Zero Black Frames</span>
+              <span class="engine-pill" data-i18n="hub.zeroBlack">Zero Black Frames</span>
             </summary>
             <div class="card-body">
               <div class="vel-inputs-grid">
                 <label class="vel-field">
-                  <span class="opt-label">Start %</span>
+                  <span class="opt-label" data-i18n="hub.startPct">Start %</span>
                   <input type="number" id="inpVelStart" class="glass-input" min="10" max="2000" step="10" value="200" />
                 </label>
                 <label class="vel-field">
-                  <span class="opt-label">Mid / Slow %</span>
+                  <span class="opt-label" data-i18n="hub.midPct">Mid / Slow %</span>
                   <input type="number" id="inpVelMid" class="glass-input" min="5" max="1000" step="5" value="40" />
                 </label>
                 <label class="vel-field">
-                  <span class="opt-label">Step (f)</span>
+                  <span class="opt-label" data-i18n="hub.stepF">Step (f)</span>
                   <input type="number" id="inpVelStep" class="glass-input" min="1" max="60" step="1" value="3" />
                 </label>
                 <label class="vel-field vel-field-wide">
-                  <span class="opt-label">Target</span>
+                  <span class="opt-label" data-i18n="hub.target">Target</span>
                   <select id="selVelTarget" class="glass-select" aria-label="Velocity Target">
                     <option value="twixtor_speed" selected>Twixtor Speed %</option>
                     <option value="twixtor_frame">Twixtor Frame Num</option>
@@ -420,14 +425,14 @@
               <div class="cta-row">
                 <button id="btnVelApply" type="button" class="btn btn-primary" title="Apply clamped Fast → Slow → Fast velocity keyframes">
                   <span class="btn-spinner hidden" id="hubVelSpinner"></span>
-                  <span>Apply Velocity</span>
+                  <span data-i18n="hub.applyVel">Apply Velocity</span>
                 </button>
-                <button id="btnVelSmooth" type="button" class="btn btn-ghost" title="Apply silky 78% Bezier ease">Smooth</button>
+                <button id="btnVelSmooth" type="button" class="btn btn-ghost" data-i18n="hub.smooth" title="Apply silky 78% Bezier ease">Smooth</button>
                 <button id="btnVelAddTwixtor" type="button" class="btn btn-ghost" title="Add Twixtor with Motion Weighted Blend">+ Twixtor</button>
               </div>
 
               <div class="nudge-bar" role="group" aria-label="Keyframe and Layer Nudger">
-                <span class="opt-label">Nudge</span>
+                <span class="opt-label" data-i18n="hub.nudge">Nudge</span>
                 <div class="nudge-pills">
                   <button id="btnNudgeM5" type="button" class="mini-btn" title="Nudge -5 frames">← 5f</button>
                   <button id="btnNudgeM1" type="button" class="mini-btn" title="Nudge -1 frame">← 1f</button>
@@ -451,37 +456,37 @@
 
             <div class="flow-canvas-wrap">
               <canvas id="flowGraphCanvas"></canvas>
-              <span class="flow-hint-tag">Shift: Snap 0.05</span>
+              <span class="flow-hint-tag" data-i18n="flow.snapHint">Shift: Snap 0.05</span>
             </div>
 
             <div class="flow-controls-body">
               <div class="flow-switch-row">
                 <div class="segmented segmented-pill" role="tablist" aria-label="Flow Apply Mode">
-                  <button id="btnFlowModeKeys" type="button" class="seg-btn active" role="tab" aria-selected="true">Keys</button>
-                  <button id="btnFlowModeExps" type="button" class="seg-btn" role="tab" aria-selected="false">Exps</button>
+                  <button id="btnFlowModeKeys" type="button" class="seg-btn active" role="tab" aria-selected="true" data-i18n="flow.keys">Keys</button>
+                  <button id="btnFlowModeExps" type="button" class="seg-btn" role="tab" aria-selected="false" data-i18n="flow.exps">Exps</button>
                 </div>
 
                 <div class="segmented segmented-pill" role="group" aria-label="Ease Direction">
-                  <button id="btnFlowDirIn" type="button" class="seg-btn" title="Ease In ([x1, y1, 1, 1])">In</button>
-                  <button id="btnFlowDirBoth" type="button" class="seg-btn active" title="Ease In-Out ([x1, y1, x2, y2])">In-Out</button>
-                  <button id="btnFlowDirOut" type="button" class="seg-btn" title="Ease Out ([0, 0, x2, y2])">Out</button>
+                  <button id="btnFlowDirIn" type="button" class="seg-btn" data-i18n="flow.in" title="Ease In ([x1, y1, 1, 1])">In</button>
+                  <button id="btnFlowDirBoth" type="button" class="seg-btn active" data-i18n="flow.inOut" title="Ease In-Out ([x1, y1, x2, y2])">In-Out</button>
+                  <button id="btnFlowDirOut" type="button" class="seg-btn" data-i18n="flow.out" title="Ease Out ([0, 0, x2, y2])">Out</button>
                 </div>
               </div>
 
               <div class="cta-row">
                 <button id="btnFlowApply" type="button" class="btn btn-primary" title="Apply cubic Bezier curve to selected keyframes in After Effects">
                   <span class="btn-spinner hidden" id="flowApplySpinner"></span>
-                  <span>APPLY</span>
+                  <span data-i18n="flow.apply">APPLY</span>
                 </button>
-                <button id="btnFlowRead" type="button" class="btn btn-ghost" title="Read cubic Bezier [x1, y1, x2, y2] from selected AE keyframes">READ</button>
-                <button id="btnFlowSaveCurve" type="button" class="btn btn-ghost btn-icon-txt" title="Save current curve to My Flow Curves">+ Save</button>
+                <button id="btnFlowRead" type="button" class="btn btn-ghost" data-i18n="flow.read" title="Read cubic Bezier [x1, y1, x2, y2] from selected AE keyframes">READ</button>
+                <button id="btnFlowSaveCurve" type="button" class="btn btn-ghost btn-icon-txt" data-i18n="flow.saveCurve" title="Save current curve to My Flow Curves">+ Save</button>
               </div>
 
-              <button id="btnFlowClearExpr" type="button" class="btn btn-ghost btn-sm btn-full hidden" title="Remove Flow expression from selected properties">Clear Flow Expression</button>
+              <button id="btnFlowClearExpr" type="button" class="btn btn-ghost btn-sm btn-full hidden" data-i18n="flow.clearExpr" title="Remove Flow expression from selected properties">Clear Flow Expression</button>
 
               <div id="flowSaveRow" class="flow-save-row hidden">
-                <input type="text" id="inpFlowSaveName" class="search-input search-input-sm" maxlength="32" placeholder="Curve name…" />
-                <button id="btnFlowSaveConfirm" type="button" class="mini-btn pill-cyan">Save</button>
+                <input type="text" id="inpFlowSaveName" class="search-input search-input-sm" maxlength="32" data-i18n-placeholder="flow.curveNamePlaceholder" placeholder="Curve name…" />
+                <button id="btnFlowSaveConfirm" type="button" class="mini-btn pill-cyan" data-i18n="flow.save">Save</button>
                 <button id="btnFlowSaveCancel" type="button" class="mini-btn">✕</button>
               </div>
             </div>
@@ -489,19 +494,19 @@
 
           <div class="glass-card panel-card flow-library-card">
             <div class="card-head">
-              <span>Curves <span id="txtFlowCount" class="count-pill">26</span></span>
+              <span><span data-i18n="flow.curves">Curves</span> <span id="txtFlowCount" class="count-pill">26</span></span>
               <div class="card-head-right">
                 <input type="file" id="inpFlowImportFile" accept=".json,.flow" class="hidden" />
-                <button id="btnFlowImport" type="button" class="mini-btn" title="Import curves from .json or .flow file">Import</button>
-                <button id="btnFlowExport" type="button" class="mini-btn" title="Export My Flow Curves as JSON">Export</button>
+                <button id="btnFlowImport" type="button" class="mini-btn" data-i18n="flow.import" title="Import curves from .json or .flow file">Import</button>
+                <button id="btnFlowExport" type="button" class="mini-btn" data-i18n="flow.export" title="Export My Flow Curves as JSON">Export</button>
               </div>
             </div>
 
             <div class="flow-filter-bar" role="group" aria-label="Flow Curve Collections">
-              <button id="btnFlowFilterAll" type="button" class="mini-pill active">All</button>
-              <button id="btnFlowFilterMy" type="button" class="mini-pill">My Flow</button>
-              <button id="btnFlowFilterMixtape" type="button" class="mini-pill">Mixtape</button>
-              <button id="btnFlowFilterStd" type="button" class="mini-pill">Standard</button>
+              <button id="btnFlowFilterAll" type="button" class="mini-pill active" data-i18n="flow.all">All</button>
+              <button id="btnFlowFilterMy" type="button" class="mini-pill" data-i18n="flow.myFlow">My Flow</button>
+              <button id="btnFlowFilterMixtape" type="button" class="mini-pill" data-i18n="flow.mixtape">Mixtape</button>
+              <button id="btnFlowFilterStd" type="button" class="mini-pill" data-i18n="flow.standard">Standard</button>
             </div>
 
             <div id="flowPresetGrid" class="flow-preset-grid"></div>
@@ -513,18 +518,18 @@
       <section id="tabBeats" class="tab-view hidden" role="tabpanel">
         <div class="beats-bar">
           <div class="segmented segmented-pill" role="group" aria-label="Marker Target">
-            <button id="btnTargetComp" type="button" class="seg-btn active" data-target="comp" title="Place markers on active Composition">Comp</button>
-            <button id="btnTargetLayer" type="button" class="seg-btn" data-target="layer" title="Place markers on selected Audio Layer">Layer</button>
+            <button id="btnTargetComp" type="button" class="seg-btn active" data-target="comp" data-i18n="beats.comp" title="Place markers on active Composition">Comp</button>
+            <button id="btnTargetLayer" type="button" class="seg-btn" data-target="layer" data-i18n="beats.layer" title="Place markers on selected Audio Layer">Layer</button>
           </div>
 
           <label class="toggle-pill" title="Restrict beat detection and markers to the Composition Work Area">
             <input type="checkbox" id="chkWorkArea" />
-            <span>Work Area</span>
+            <span data-i18n="beats.workArea">Work Area</span>
           </label>
 
           <label class="toggle-pill toggle-pill-accent" title="Auto Pre-Hit: shifts markers 1 frame (or 2 frames at 50+ fps) onto transient attack edge">
             <input type="checkbox" id="chkPreHit" checked />
-            <span>Pre-Hit</span>
+            <span data-i18n="beats.preHit">Pre-Hit</span>
           </label>
         </div>
 
@@ -544,7 +549,7 @@
             </div>
 
             <div class="transport-right">
-              <button id="btnSyncCTI" type="button" class="mini-btn" title="Sync playhead to AE CTI (Shift+Click: jump AE to playhead)">Sync CTI</button>
+              <button id="btnSyncCTI" type="button" class="mini-btn" data-i18n="beats.syncCTI" title="Sync playhead to AE CTI (Shift+Click: jump AE to playhead)">Sync CTI</button>
               <div class="zoom-group">
                 <button id="btnZoomOut" type="button" class="mini-btn" title="Zoom Out">−</button>
                 <button id="btnZoomIn" type="button" class="mini-btn" title="Zoom In">+</button>
@@ -552,13 +557,13 @@
               <span class="help-tip" tabindex="0" aria-label="Editor shortcuts">
                 ?
                 <span class="help-popover" role="tooltip">
-                  <strong>Editor Shortcuts</strong>
-                  <span>Click empty — Add FX beat (Shift: Cut)</span>
-                  <span>Drag pin — Fine-tune frame timing</span>
-                  <span>Click pin — Toggle Cut ↔ FX</span>
-                  <span>Right / Alt+Click pin — Delete</span>
-                  <span>Wheel — Zoom · Shift+Wheel — Pan</span>
-                  <span>Space — Play / Pause preview</span>
+                  <strong data-i18n="beats.shortcuts">Editor Shortcuts</strong>
+                  <span data-i18n="beats.scAdd">Click empty — Add FX beat (Shift: Cut)</span>
+                  <span data-i18n="beats.scDrag">Drag pin — Fine-tune frame timing</span>
+                  <span data-i18n="beats.scToggle">Click pin — Toggle Cut ↔ FX</span>
+                  <span data-i18n="beats.scDelete">Right / Alt+Click pin — Delete</span>
+                  <span data-i18n="beats.scZoom">Wheel — Zoom · Shift+Wheel — Pan</span>
+                  <span data-i18n="beats.scPlay">Space — Play / Pause preview</span>
                 </span>
               </span>
             </div>
@@ -567,8 +572,8 @@
           <div class="canvas-wrap" id="canvasWrap">
             <canvas id="beatEditorCanvas"></canvas>
             <div id="canvasEmptyOverlay" class="canvas-empty">
-              <div class="canvas-empty-title">Aether · Beat Engine</div>
-              <div class="canvas-empty-sub">Select an audio layer in After Effects and click <strong>Auto Mark</strong>.</div>
+              <div class="canvas-empty-title" data-i18n="beats.emptyTitle">Aether · Beat Engine</div>
+              <div class="canvas-empty-sub" data-i18n="beats.emptySub">Select an audio layer in After Effects and click Auto Mark.</div>
             </div>
           </div>
         </div>
@@ -576,12 +581,12 @@
         <div class="action-strip glass-card">
           <div class="density-header">
             <div class="density-title-wrap">
-              <span class="density-label">Density</span>
-              <span id="txtDensityMode" class="mode-tag">Balanced</span>
+              <span class="density-label" data-i18n="beats.density">Density</span>
+              <span id="txtDensityMode" class="mode-tag" data-i18n="beats.balanced">Balanced</span>
             </div>
             <div class="live-badges">
               <span class="count-badge">
-                <span id="dotHard" class="color-dot"></span><strong id="cntHard">0</strong> Cuts
+                <span id="dotHard" class="color-dot"></span><strong id="cntHard">0</strong> <span data-i18n="beats.cuts">Cuts</span>
                 <span class="sep">·</span>
                 <span id="dotNormal" class="color-dot"></span><strong id="cntNormal">0</strong> FX
               </span>
@@ -592,18 +597,18 @@
           <div class="density-slider-wrap">
             <input type="range" id="rngDensity" min="0" max="100" step="1" value="35" aria-label="Beat Density" />
             <div class="density-scale">
-              <span>Minimal</span>
-              <span>Balanced</span>
-              <span>Detailed</span>
+              <span data-i18n="beats.minimal">Minimal</span>
+              <span data-i18n="beats.balanced">Balanced</span>
+              <span data-i18n="beats.detailed">Detailed</span>
             </div>
           </div>
 
           <div class="cta-row">
             <button id="btnAutoMark" type="button" class="btn btn-primary" title="Kick-phase-locked SuperFlux auto-detect and place clean edit markers in After Effects">
               <span class="btn-spinner hidden" id="autoSpinner"></span>
-              <span id="txtAutoMarkLabel">Auto Mark</span>
+              <span id="txtAutoMarkLabel" data-i18n="beats.autoMark">Auto Mark</span>
             </button>
-            <button id="btnApplyEdits" type="button" class="btn btn-apply hidden" title="Apply your edits to After Effects">Apply</button>
+            <button id="btnApplyEdits" type="button" class="btn btn-apply hidden" data-i18n="beats.apply" title="Apply your edits to After Effects">Apply</button>
             <button id="btnResetEdits" type="button" class="icon-btn hidden" title="Discard manual canvas edits">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 8a5 5 0 1 0 1.4-3.5L2.5 6.4" />
@@ -618,9 +623,9 @@
       <section id="tabMotion" class="tab-view hidden" role="tabpanel" data-active-sub="zoom">
         <div class="subtab-bar">
           <div id="motionSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Motion Mode">
-            <button id="btnSubZoom" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="zoom">Zoom</button>
-            <button id="btnSubShake" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="shake">Shake</button>
-            <button id="btnSubFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="fx">FX</button>
+            <button id="btnSubZoom" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="zoom" data-i18n="motion.zoom">Zoom</button>
+            <button id="btnSubShake" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="shake" data-i18n="motion.shake">Shake</button>
+            <button id="btnSubFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="fx" data-i18n="motion.fx">FX</button>
           </div>
         </div>
 
@@ -628,18 +633,18 @@
         <div id="motionZoomView" class="sub-view is-active-sub" data-sub-panel="zoom">
           <div class="glass-card panel-card">
             <div class="card-head">
-              <span>Per-Clip Auto Zoom</span>
+              <span data-i18n="motion.perClipZoom">Per-Clip Auto Zoom</span>
               <span class="engine-pill">Clamped ≥ 108%</span>
             </div>
 
             <div class="card-body">
               <div class="field-block">
-                <span class="opt-label">Zoom Preset</span>
+                <span class="opt-label" data-i18n="motion.zoomPreset">Zoom Preset</span>
                 <div class="chip-grid chip-grid-2" role="group" aria-label="Zoom Mode">
-                  <button id="btnZoomModeMix" type="button" class="chip-btn active" data-mode="auto_mix">Auto Mix</button>
-                  <button id="btnZoomModeOut" type="button" class="chip-btn" data-mode="zoom_out">Zoom Out</button>
-                  <button id="btnZoomModeIn" type="button" class="chip-btn" data-mode="zoom_in">Zoom In</button>
-                  <button id="btnZoomModeFlow" type="button" class="chip-btn" data-mode="in_out_flow">In + Out Flow</button>
+                  <button id="btnZoomModeMix" type="button" class="chip-btn active" data-mode="auto_mix" data-i18n="motion.autoMix">Auto Mix</button>
+                  <button id="btnZoomModeOut" type="button" class="chip-btn" data-mode="zoom_out" data-i18n="motion.zoomOut">Zoom Out</button>
+                  <button id="btnZoomModeIn" type="button" class="chip-btn" data-mode="zoom_in" data-i18n="motion.zoomIn">Zoom In</button>
+                  <button id="btnZoomModeFlow" type="button" class="chip-btn" data-mode="in_out_flow" data-i18n="motion.inOutFlow">In + Out Flow</button>
                   <button id="btnZoomModeSmoothFlow" type="button" class="chip-btn chip-span-2" data-mode="smooth_flow">✦ Smooth Flow (150° · 1.24 → 1.08 → 1.15 → 1.24)</button>
                   <button id="btnZoomModeBeatStep" type="button" class="chip-btn chip-span-2" data-mode="beat_step">✦ Face-Locked Beat Step (1.0 → 0.86 → 0.74 → 0.62)</button>
                 </div>
@@ -648,39 +653,39 @@
               <div class="cta-row">
                 <button id="btnApplyZoom" type="button" class="btn btn-primary">
                   <span class="btn-spinner hidden" id="zoomApplySpinner"></span>
-                  <span>Apply Auto Zoom</span>
+                  <span data-i18n="motion.applyZoom">Apply Auto Zoom</span>
                 </button>
-                <button id="btnRemoveZooms" type="button" class="btn btn-ghost">Remove</button>
+                <button id="btnRemoveZooms" type="button" class="btn btn-ghost" data-i18n="motion.remove">Remove</button>
               </div>
 
               <details class="glass-accordion inner-accordion">
                 <summary class="accordion-head">
-                  <span>Advanced Settings</span>
+                  <span data-i18n="motion.advSettings">Advanced Settings</span>
                 </summary>
                 <div class="accordion-body">
                   <div class="field-block">
-                    <span class="opt-label">Focus Target</span>
+                    <span class="opt-label" data-i18n="motion.focusTarget">Focus Target</span>
                     <div class="segmented segmented-pill" role="group" aria-label="Zoom Focus Target">
-                      <button id="btnZoomFocusCenter" type="button" class="seg-btn" data-focus="center">Center</button>
-                      <button id="btnZoomFocusUpper" type="button" class="seg-btn active" data-focus="upper">Face / Upper</button>
-                      <button id="btnZoomFocusAuto" type="button" class="seg-btn" data-focus="auto_subject">Auto Subject</button>
+                      <button id="btnZoomFocusCenter" type="button" class="seg-btn" data-focus="center" data-i18n="motion.center">Center</button>
+                      <button id="btnZoomFocusUpper" type="button" class="seg-btn active" data-focus="upper" data-i18n="motion.faceUpper">Face / Upper</button>
+                      <button id="btnZoomFocusAuto" type="button" class="seg-btn" data-focus="auto_subject" data-i18n="motion.autoSubject">Auto Subject</button>
                     </div>
                   </div>
 
                   <div class="field-block">
-                    <span class="opt-label">Intensity</span>
+                    <span class="opt-label" data-i18n="motion.intensity">Intensity</span>
                     <div class="segmented segmented-pill" role="group" aria-label="Zoom Intensity">
-                      <button id="btnZoomIntSubtle" type="button" class="seg-btn" data-intensity="subtle">Subtle</button>
-                      <button id="btnZoomIntMedium" type="button" class="seg-btn active" data-intensity="medium">Medium</button>
-                      <button id="btnZoomIntPunchy" type="button" class="seg-btn" data-intensity="punchy">Punchy</button>
+                      <button id="btnZoomIntSubtle" type="button" class="seg-btn" data-intensity="subtle" data-i18n="motion.subtle">Subtle</button>
+                      <button id="btnZoomIntMedium" type="button" class="seg-btn active" data-intensity="medium" data-i18n="motion.medium">Medium</button>
+                      <button id="btnZoomIntPunchy" type="button" class="seg-btn" data-intensity="punchy" data-i18n="motion.punchy">Punchy</button>
                     </div>
                   </div>
 
                   <div class="field-block">
-                    <span class="opt-label">Scope</span>
+                    <span class="opt-label" data-i18n="motion.scope">Scope</span>
                     <div class="segmented segmented-pill" role="group" aria-label="Zoom Scope">
-                      <button id="btnZoomScopeAll" type="button" class="seg-btn active" data-scope="all">All Clips</button>
-                      <button id="btnZoomScopeSelected" type="button" class="seg-btn" data-scope="selected">Selected Clips</button>
+                      <button id="btnZoomScopeAll" type="button" class="seg-btn active" data-scope="all" data-i18n="motion.allClips">All Clips</button>
+                      <button id="btnZoomScopeSelected" type="button" class="seg-btn" data-scope="selected" data-i18n="motion.selectedClips">Selected Clips</button>
                     </div>
                   </div>
 
@@ -697,23 +702,23 @@
         <!-- MOTION > SHAKE SUB-VIEW -->
         <div id="motionShakeView" class="sub-view hidden" data-sub-panel="shake" hidden>
           <div class="segmented segmented-pill shake-mode-bar" role="tablist" aria-label="Shake Engine Mode">
-            <button id="btnShakeModeAuto" type="button" class="seg-btn active" role="tab" aria-selected="true" data-shake-mode="auto">✦ Auto Shake</button>
-            <button id="btnShakeModePreset" type="button" class="seg-btn" role="tab" aria-selected="false" data-shake-mode="preset">Custom Preset (.ffx)</button>
+            <button id="btnShakeModeAuto" type="button" class="seg-btn active" role="tab" aria-selected="true" data-shake-mode="auto" data-i18n="motion.autoShake">✦ Auto Shake</button>
+            <button id="btnShakeModePreset" type="button" class="seg-btn" role="tab" aria-selected="false" data-shake-mode="preset" data-i18n="motion.customPreset">Custom Preset (.ffx)</button>
           </div>
 
           <!-- AUTO SHAKE -->
           <div id="shakeAutoPane" class="sub-pane">
             <div class="glass-card panel-card">
               <div class="card-head">
-                <span>Hard Impact Auto Shake</span>
+                <span data-i18n="motion.hardImpactShake">Hard Impact Auto Shake</span>
                 <span class="engine-pill">Reflect · 90% Ease</span>
               </div>
 
               <div class="card-body">
                 <div class="field-block">
-                  <span class="opt-label">Shake Style</span>
+                  <span class="opt-label" data-i18n="motion.shakeStyle">Shake Style</span>
                   <div class="chip-grid chip-grid-2" role="group" aria-label="Auto Shake Style">
-                    <button id="btnShakeStyleMix" type="button" class="chip-btn active" data-style="auto_mix">Auto Mix</button>
+                    <button id="btnShakeStyleMix" type="button" class="chip-btn active" data-style="auto_mix" data-i18n="motion.autoMix">Auto Mix</button>
                     <button id="btnShakeStylePunch" type="button" class="chip-btn" data-style="impact_punch">Impact Punch</button>
                     <button id="btnShakeStyleWhip" type="button" class="chip-btn" data-style="whip_slide">Whip Slide</button>
                     <button id="btnShakeStyleBounce" type="button" class="chip-btn" data-style="subtle_bounce">Subtle Bounce</button>
@@ -724,22 +729,22 @@
                 <div class="cta-row">
                   <button id="btnApplyAutoShake" type="button" class="btn btn-primary">
                     <span class="btn-spinner hidden" id="autoShakeSpinner"></span>
-                    <span>Apply Auto Shake</span>
+                    <span data-i18n="motion.applyAutoShake">Apply Auto Shake</span>
                   </button>
-                  <button id="btnClearAutoShakes" type="button" class="btn btn-ghost">Clear</button>
+                  <button id="btnClearAutoShakes" type="button" class="btn btn-ghost" data-i18n="motion.clear">Clear</button>
                 </div>
 
                 <details class="glass-accordion inner-accordion">
                   <summary class="accordion-head">
-                    <span>Advanced Settings</span>
+                    <span data-i18n="motion.advSettings">Advanced Settings</span>
                   </summary>
                   <div class="accordion-body">
                     <div class="field-block">
-                      <span class="opt-label">Intensity</span>
+                      <span class="opt-label" data-i18n="motion.intensity">Intensity</span>
                       <div class="segmented segmented-pill" role="group" aria-label="Auto Shake Intensity">
-                        <button id="btnShakeIntLow" type="button" class="seg-btn" data-intensity="low">Low</button>
-                        <button id="btnShakeIntMed" type="button" class="seg-btn active" data-intensity="medium">Med</button>
-                        <button id="btnShakeIntHeavy" type="button" class="seg-btn" data-intensity="heavy">Heavy</button>
+                        <button id="btnShakeIntLow" type="button" class="seg-btn" data-intensity="low" data-i18n="motion.low">Low</button>
+                        <button id="btnShakeIntMed" type="button" class="seg-btn active" data-intensity="medium" data-i18n="motion.med">Med</button>
+                        <button id="btnShakeIntHeavy" type="button" class="seg-btn" data-intensity="heavy" data-i18n="motion.heavy">Heavy</button>
                       </div>
                     </div>
 
@@ -841,14 +846,14 @@
         <div id="motionFXView" class="sub-view hidden" data-sub-panel="fx" hidden>
           <div class="glass-card panel-card">
             <div class="card-head">
-              <span>Pro Transitions</span>
+              <span data-i18n="motion.proTransitions">Pro Transitions</span>
               <button id="btnFXAutoMix" type="button" class="mini-pill active" title="Cycle transitions automatically across cuts">Mixtape Auto</button>
             </div>
 
             <div class="card-body">
               <div id="fxBuiltinBlock" class="field-block">
                 <div class="slider-head">
-                  <span class="opt-label">Transition Suite</span>
+                  <span class="opt-label" data-i18n="motion.transitionSuite">Transition Suite</span>
                   <span id="txtFXSelectedCount" class="slider-val">Mixtape &amp; MMV Shuffle</span>
                 </div>
                 <div class="segmented segmented-pill" role="group" aria-label="FX Preset Suite">
@@ -915,28 +920,28 @@
               <div class="cta-row">
                 <button id="btnApplyFX" type="button" class="btn btn-primary" title="Apply Pro Mixtape transitions cleanly in one UndoGroup">
                   <span class="btn-spinner hidden" id="fxApplySpinner"></span>
-                  <span>Apply Transitions</span>
+                  <span data-i18n="motion.applyTransitions">Apply Transitions</span>
                 </button>
-                <button id="btnClearFX" type="button" class="btn btn-ghost">Clear FX</button>
+                <button id="btnClearFX" type="button" class="btn btn-ghost" data-i18n="motion.clearFX">Clear FX</button>
               </div>
 
               <details class="glass-accordion inner-accordion">
-                <summary class="accordion-head"><span>Advanced Settings</span></summary>
+                <summary class="accordion-head"><span data-i18n="motion.advSettings">Advanced Settings</span></summary>
                 <div class="accordion-body">
                   <div class="field-block">
-                    <span class="opt-label">Engine</span>
+                    <span class="opt-label" data-i18n="motion.engine">Engine</span>
                     <div class="segmented segmented-pill" role="group" aria-label="FX Source Mode">
-                      <button id="btnFXSrcBuiltin" type="button" class="seg-btn active" data-src="builtin">Built-in</button>
-                      <button id="btnFXSrcPresets" type="button" class="seg-btn" data-src="presets">My .ffx</button>
-                      <button id="btnFXSrcHybrid" type="button" class="seg-btn" data-src="hybrid">Hybrid</button>
+                      <button id="btnFXSrcBuiltin" type="button" class="seg-btn active" data-src="builtin" data-i18n="motion.builtin">Built-in</button>
+                      <button id="btnFXSrcPresets" type="button" class="seg-btn" data-src="presets" data-i18n="motion.myFfx">My .ffx</button>
+                      <button id="btnFXSrcHybrid" type="button" class="seg-btn" data-src="hybrid" data-i18n="motion.hybrid">Hybrid</button>
                     </div>
                   </div>
                   <div class="field-block">
-                    <span class="opt-label">Scope</span>
+                    <span class="opt-label" data-i18n="motion.scope">Scope</span>
                     <div class="segmented segmented-pill" role="group" aria-label="FX Scope">
                       <button id="btnFXScopeAuto" type="button" class="seg-btn active" data-scope="auto4">Auto 4</button>
-                      <button id="btnFXScopeAll" type="button" class="seg-btn" data-scope="all">All Cuts</button>
-                      <button id="btnFXScopeSel" type="button" class="seg-btn" data-scope="selected">Selected</button>
+                      <button id="btnFXScopeAll" type="button" class="seg-btn" data-scope="all" data-i18n="motion.allCuts">All Cuts</button>
+                      <button id="btnFXScopeSel" type="button" class="seg-btn" data-scope="selected" data-i18n="motion.selected">Selected</button>
                     </div>
                   </div>
                   <label class="check-row compact-check">
@@ -962,8 +967,8 @@
       <section id="tabStyle" class="tab-view hidden" role="tabpanel" data-active-sub="cc">
         <div class="subtab-bar">
           <div id="styleSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Style Mode">
-            <button id="btnSubCC" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="cc">Color / CC</button>
-            <button id="btnSubText" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="text">Text &amp; Lyrics</button>
+            <button id="btnSubCC" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="cc" data-i18n="style.cc">Color / CC</button>
+            <button id="btnSubText" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="text" data-i18n="style.text">Text &amp; Lyrics</button>
           </div>
         </div>
 
@@ -972,13 +977,13 @@
           <div class="bento-grid bento-two">
             <div class="glass-card panel-card">
               <div class="card-head">
-                <span>Auto Pro CC</span>
+                <span data-i18n="style.autoProCC">Auto Pro CC</span>
                 <span id="pillCCMeta" class="engine-pill">PB_AutoCC</span>
               </div>
 
               <div class="card-body">
                 <div class="field-block">
-                  <span class="opt-label">Grade Style</span>
+                  <span class="opt-label" data-i18n="style.gradeStyle">Grade Style</span>
                   <div class="cc-style-grid" role="group" aria-label="CC Style">
                     <button id="btnCCStyleAuto" type="button" class="chip-btn chip-span-2 active" data-style="auto">✦ Auto (Smart)</button>
                     <button id="btnCCStyleDynamic3Phase" type="button" class="chip-btn chip-span-2" data-style="dynamic_3phase">✦ Dynamic 3-Phase CC Arc (Dark → Mood → Bloom)</button>
@@ -994,9 +999,9 @@
                 <div class="cta-row">
                   <button id="btnGenerateCC" type="button" class="btn btn-primary">
                     <span class="btn-spinner hidden" id="ccApplySpinner"></span>
-                    <span>Generate Auto CC</span>
+                    <span data-i18n="style.generateCC">Generate Auto CC</span>
                   </button>
-                  <button id="btnRemoveCC" type="button" class="btn btn-ghost">Remove</button>
+                  <button id="btnRemoveCC" type="button" class="btn btn-ghost" data-i18n="motion.remove">Remove</button>
                 </div>
 
                 <div id="ccSummaryBox" class="info-banner hidden">
@@ -1005,11 +1010,11 @@
                 </div>
 
                 <details class="glass-accordion inner-accordion">
-                  <summary class="accordion-head"><span>Fine-Tune Grade</span></summary>
+                  <summary class="accordion-head"><span data-i18n="style.fineTune">Fine-Tune Grade</span></summary>
                   <div class="accordion-body">
                     <div class="slider-row">
                       <div class="slider-head">
-                        <label for="rngCCStrength">Strength</label>
+                        <label for="rngCCStrength" data-i18n="style.strength">Strength</label>
                         <span id="valCCStrength" class="slider-val">75%</span>
                       </div>
                       <input type="range" id="rngCCStrength" min="0" max="100" step="1" value="75" />
@@ -1018,26 +1023,26 @@
                     <div class="cc-toggles-row">
                       <label class="toggle-pill toggle-pill-accent toggle-flex">
                         <input type="checkbox" id="chkCCGlow" />
-                        <span>Bloom</span>
+                        <span data-i18n="style.bloom">Bloom</span>
                       </label>
                       <label class="toggle-pill toggle-pill-accent toggle-flex">
                         <input type="checkbox" id="chkCCVignette" checked />
-                        <span>Vignette</span>
+                        <span data-i18n="style.vignette">Vignette</span>
                       </label>
                       <label class="toggle-pill toggle-pill-accent toggle-flex">
                         <input type="checkbox" id="chkCCGrain" checked />
-                        <span>Grain</span>
+                        <span data-i18n="style.grain">Grain</span>
                       </label>
                     </div>
 
                     <div class="glitch-row">
                       <label class="toggle-pill toggle-pill-accent">
                         <input type="checkbox" id="chkCCGlitch" />
-                        <span>Blocky Glitch</span>
+                        <span data-i18n="style.blockyGlitch">Blocky Glitch</span>
                       </label>
                       <div class="segmented segmented-pill glitch-mode-seg" role="group" aria-label="Glitch Timing">
-                        <button id="btnCCGlitchCuts" type="button" class="seg-btn active" data-glitch-mode="cuts">On Cuts</button>
-                        <button id="btnCCGlitchConst" type="button" class="seg-btn" data-glitch-mode="constant">Subtle</button>
+                        <button id="btnCCGlitchCuts" type="button" class="seg-btn active" data-glitch-mode="cuts" data-i18n="style.onCuts">On Cuts</button>
+                        <button id="btnCCGlitchConst" type="button" class="seg-btn" data-glitch-mode="constant" data-i18n="motion.subtle">Subtle</button>
                       </div>
                     </div>
                   </div>
@@ -1048,21 +1053,21 @@
             <!-- My Looks / CC Preset (.ffx) -->
             <div class="preset-card cc-preset-card glass-card">
               <div class="card-head">
-                <span>My Looks (.ffx)</span>
+                <span data-i18n="style.myLooks">My Looks (.ffx)</span>
                 <div class="card-head-right">
                   <button id="btnCCFilterToggle" type="button" class="mini-pill active">CC Filter</button>
                   <span id="txtCCPresetCount" class="count-pill">0</span>
                 </div>
               </div>
               <div class="cc-preset-search-row">
-                <input type="text" id="inpCCPresetSearch" class="search-input search-input-sm" placeholder="Filter MBL / CC .ffx presets…" autocomplete="off" />
+                <input type="text" id="inpCCPresetSearch" class="search-input search-input-sm" data-i18n-placeholder="style.filterCCPlaceholder" placeholder="Filter MBL / CC .ffx presets…" autocomplete="off" />
                 <button id="btnRefreshCCPresets" type="button" class="icon-btn icon-btn-sm" title="Refresh indexed .ffx presets">↻</button>
               </div>
               <div id="ccPresetList" class="scroll-list scroll-compact"></div>
               <div class="cc-preset-foot">
                 <button id="btnApplyCCPreset" type="button" class="btn btn-apply btn-full" disabled>
                   <span class="btn-spinner hidden" id="ccPresetSpinner"></span>
-                  <span id="txtApplyCCPreset">Apply .ffx to PB_AutoCC</span>
+                  <span id="txtApplyCCPreset" data-i18n="style.applyCCPreset">Apply .ffx to PB_AutoCC</span>
                 </button>
               </div>
             </div>
@@ -1184,21 +1189,21 @@
             <!-- Lyrics -> Beats -->
             <div class="glass-card panel-card lyrics-card">
               <div class="card-head">
-                <span>Lyrics → Beats</span>
+                <span data-i18n="style.lyricsToBeats">Lyrics → Beats</span>
                 <div class="card-head-right">
                   <span id="pillLyricsMode" class="engine-pill">Pick .ffx</span>
-                  <span class="head-sub">Size</span>
+                  <span class="head-sub" data-i18n="style.size">Size</span>
                   <input type="number" id="inpLyricFontSize" class="mini-num-input" min="20" max="240" step="2" value="72" aria-label="Lyric Font Size" />
                 </div>
               </div>
               <div class="card-body">
-                <textarea id="txtLyricsInput" class="lyrics-textarea" rows="4" placeholder="Paste lyric lines (one line per beat marker)&#10;Applies your picked .ffx or Built-in style per lyric…"></textarea>
+                <textarea id="txtLyricsInput" class="lyrics-textarea" rows="4" data-i18n-placeholder="style.lyricsPlaceholder" placeholder="Paste lyric lines (one line per beat marker)&#10;Applies your picked .ffx or Built-in style per lyric…"></textarea>
                 <div class="cta-row">
                   <button id="btnGenerateLyrics" type="button" class="btn btn-apply" style="flex:1">
                     <span class="btn-spinner hidden" id="lyricsApplySpinner"></span>
-                    <span>Generate Lyrics</span>
+                    <span data-i18n="style.generateLyrics">Generate Lyrics</span>
                   </button>
-                  <button id="btnClearLyrics" type="button" class="btn btn-ghost">Clear</button>
+                  <button id="btnClearLyrics" type="button" class="btn btn-ghost" data-i18n="motion.clear">Clear</button>
                 </div>
               </div>
             </div>
@@ -1210,18 +1215,18 @@
       <section id="tabTools" class="tab-view hidden" role="tabpanel" data-active-sub="presets">
         <div class="subtab-bar">
           <div id="toolsSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Tools Mode">
-            <button id="btnSubPresets" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="presets">Presets (.ffx)</button>
-            <button id="btnSubScenes" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="scenes">Scenes &amp; Twixtor</button>
-            <button id="btnSubSFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="sfx">SFX</button>
+            <button id="btnSubPresets" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="presets" data-i18n="tools.presets">Presets (.ffx)</button>
+            <button id="btnSubScenes" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="scenes" data-i18n="tools.scenes">Scenes &amp; Twixtor</button>
+            <button id="btnSubSFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="sfx" data-i18n="tools.sfx">SFX</button>
           </div>
         </div>
 
         <!-- TOOLS > PRESETS SUB-VIEW -->
         <div id="tabPresets" class="sub-view is-active-sub" data-sub-panel="presets">
           <div class="preset-toolbar">
-            <input type="text" id="inpPresetSearch" class="search-input search-input-sm" placeholder="Search .ffx name or subfolder…" autocomplete="off" />
+            <input type="text" id="inpPresetSearch" class="search-input search-input-sm" data-i18n-placeholder="tools.searchPresetPlaceholder" placeholder="Search .ffx name or subfolder…" autocomplete="off" />
             <button id="btnRefreshPresets" type="button" class="icon-btn icon-btn-sm" title="Refresh User Presets">↻</button>
-            <button id="btnAddPresetFolder" type="button" class="mini-btn add-folder-btn" title="Add custom .ffx preset folder">+ Folder</button>
+            <button id="btnAddPresetFolder" type="button" class="mini-btn add-folder-btn" data-i18n="tools.addFolder" title="Add custom .ffx preset folder">+ Folder</button>
           </div>
 
           <div id="presetFoldersRow" class="folders-row hidden"></div>
@@ -1301,15 +1306,15 @@
           <div class="bento-grid bento-two">
             <div class="scene-card glass-card">
               <div class="card-head">
-                <span>1 · Detect Cuts</span>
-                <button id="pillFfmpeg" type="button" class="ffmpeg-pill ffmpeg-miss" title="Click to locate ffmpeg.exe">Checking FFmpeg…</button>
+                <span data-i18n="tools.detectCuts">1 · Detect Cuts</span>
+                <button id="pillFfmpeg" type="button" class="ffmpeg-pill ffmpeg-miss" data-i18n="tools.checkingFfmpeg" title="Click to locate ffmpeg.exe">Checking FFmpeg…</button>
               </div>
 
               <div class="scene-card-body">
                 <div class="slider-pair">
                   <div class="slider-row">
                     <div class="slider-head">
-                      <label for="rngSceneThresh">Sensitivity</label>
+                      <label for="rngSceneThresh" data-i18n="tools.sensitivity">Sensitivity</label>
                       <span id="valSceneThresh" class="slider-val">0.32</span>
                     </div>
                     <input type="range" id="rngSceneThresh" min="10" max="70" step="2" value="32" />
@@ -1317,7 +1322,7 @@
 
                   <div class="slider-row">
                     <div class="slider-head">
-                      <label for="rngMinSceneLen">Min Length</label>
+                      <label for="rngMinSceneLen" data-i18n="tools.minLength">Min Length</label>
                       <span id="valMinSceneLen" class="slider-val">0.40s</span>
                     </div>
                     <input type="range" id="rngMinSceneLen" min="15" max="200" step="5" value="40" />
@@ -1327,28 +1332,28 @@
                 <div class="cta-row">
                   <button id="btnDetectFfmpeg" type="button" class="btn btn-primary">
                     <span class="btn-spinner hidden" id="sceneDetectSpinner"></span>
-                    <span>Detect (FFmpeg)</span>
+                    <span data-i18n="tools.detectFfmpeg">Detect (FFmpeg)</span>
                   </button>
-                  <button id="btnDetectMarkers" type="button" class="btn btn-ghost">Markers / AE</button>
-                  <button id="btnCancelDetect" type="button" class="btn btn-danger-sm hidden">Cancel</button>
+                  <button id="btnDetectMarkers" type="button" class="btn btn-ghost" data-i18n="tools.markersAE">Markers / AE</button>
+                  <button id="btnCancelDetect" type="button" class="btn btn-danger-sm hidden" data-i18n="tools.cancel">Cancel</button>
                 </div>
 
                 <div id="sceneSummaryBox" class="scene-summary summary-idle">
-                  <div id="txtSceneSummary" class="summary-main">Select a video layer and detect cuts.</div>
-                  <div id="txtSceneSub" class="summary-sub">Pre-comps will be laid out side-by-side in Step 2.</div>
+                  <div id="txtSceneSummary" class="summary-main" data-i18n="tools.sceneSummaryIdle">Select a video layer and detect cuts.</div>
+                  <div id="txtSceneSub" class="summary-sub" data-i18n="tools.sceneSubIdle">Pre-comps will be laid out side-by-side in Step 2.</div>
                 </div>
               </div>
             </div>
 
             <div class="scene-card glass-card">
               <div class="card-head">
-                <span>2 · Build &amp; Twixtor</span>
+                <span data-i18n="tools.buildTwixtor">2 · Build &amp; Twixtor</span>
                 <span class="engine-pill">Zero Leak</span>
               </div>
 
               <div class="scene-card-body">
                 <div class="field-block">
-                  <span class="opt-label">Twixtor Mode</span>
+                  <span class="opt-label" data-i18n="tools.twixtorMode">Twixtor Mode</span>
                   <select id="selSceneTwixtorMode" class="glass-select" aria-label="Twixtor Mode">
                     <option value="frame_num" selected>Frame Num (Recommended — Drag/Alt-Drag to Beats)</option>
                     <option value="speed">Speed % (Velocity Graph)</option>
@@ -1435,7 +1440,7 @@
         <div id="tabSFX" class="sub-view hidden" data-sub-panel="sfx" hidden>
           <div class="glass-card panel-card">
             <div class="card-head">
-              <span>Automatic SFX Engine</span>
+              <span data-i18n="tools.autoSfxEngine">Automatic SFX Engine</span>
               <div class="card-head-right">
                 <span id="txtSFXCount" class="count-pill">18 Built-in</span>
                 <button id="btnSFXRescan" type="button" class="icon-btn icon-btn-sm" title="Rescan built-in &amp; custom SFX library">↻</button>
@@ -1444,41 +1449,41 @@
 
             <div class="card-body">
               <div class="field-block">
-                <span class="opt-label">SFX Library Folder</span>
+                <span class="opt-label" data-i18n="tools.sfxFolder">SFX Library Folder</span>
                 <div class="sfx-folder-strip">
                   <span id="txtSFXCustomFolder" class="selected-preset-name muted">Built-in Pro Pack (assets/sfx/)</span>
-                  <button id="btnSFXPickFolder" type="button" class="mini-btn">+ Folder</button>
-                  <button id="btnSFXClearFolder" type="button" class="mini-btn" disabled>Reset</button>
+                  <button id="btnSFXPickFolder" type="button" class="mini-btn" data-i18n="tools.addFolder">+ Folder</button>
+                  <button id="btnSFXClearFolder" type="button" class="mini-btn" data-i18n="tools.reset" disabled>Reset</button>
                 </div>
               </div>
 
               <div class="slider-row">
                 <div class="slider-head">
-                  <label for="rngSFXGain">Master SFX Gain</label>
+                  <label for="rngSFXGain" data-i18n="tools.masterSfxGain">Master SFX Gain</label>
                   <span id="valSFXGain" class="slider-val">-5 dB</span>
                 </div>
                 <input type="range" id="rngSFXGain" min="-18" max="0" step="1" value="-5" />
               </div>
 
               <div class="field-block">
-                <span class="opt-label">Intensity</span>
+                <span class="opt-label" data-i18n="motion.intensity">Intensity</span>
                 <div class="segmented segmented-pill" role="group" aria-label="SFX Intensity">
-                  <button id="btnSFXIntMin" type="button" class="seg-btn" data-intensity="minimal">Minimal</button>
-                  <button id="btnSFXIntBal" type="button" class="seg-btn active" data-intensity="balanced">Balanced</button>
-                  <button id="btnSFXIntAgg" type="button" class="seg-btn" data-intensity="aggressive">Aggressive</button>
+                  <button id="btnSFXIntMin" type="button" class="seg-btn" data-intensity="minimal" data-i18n="beats.minimal">Minimal</button>
+                  <button id="btnSFXIntBal" type="button" class="seg-btn active" data-intensity="balanced" data-i18n="beats.balanced">Balanced</button>
+                  <button id="btnSFXIntAgg" type="button" class="seg-btn" data-intensity="aggressive" data-i18n="tools.aggressive">Aggressive</button>
                 </div>
               </div>
 
               <div class="cta-row">
                 <button id="btnSFXAutoPlace" type="button" class="btn btn-primary">
                   <span class="btn-spinner hidden" id="sfxApplySpinner"></span>
-                  <span>Auto-Place SFX on Comp</span>
+                  <span data-i18n="tools.autoPlaceSfx">Auto-Place SFX on Comp</span>
                 </button>
-                <button id="btnSFXClear" type="button" class="btn btn-ghost">Clear SFX</button>
+                <button id="btnSFXClear" type="button" class="btn btn-ghost" data-i18n="tools.clearSfx">Clear SFX</button>
               </div>
 
               <div class="field-block">
-                <span class="opt-label">Quick Drop at CTI (Peak-Aligned)</span>
+                <span class="opt-label" data-i18n="tools.quickDropCTI">Quick Drop at CTI (Peak-Aligned)</span>
                 <div class="sfx-quick-grid">
                   <button id="btnSFXDropRiser" type="button" class="chip-btn chip-xs">⬆ Riser</button>
                   <button id="btnSFXDropImpact" type="button" class="chip-btn chip-xs">💥 Drop Boom</button>
@@ -1502,14 +1507,14 @@
     <!-- Minimal Persistent 4-Pill Bottom Glass Dock (Zero Clipping / Overflow at 320px–600px) -->
     <footer class="bottom-dock">
       <div id="quickCompBar" class="dock-pill glass-pill" role="toolbar" aria-label="Aether Quick Dock">
-        <button id="btnDockAnchor" type="button" class="dock-btn" title="Center Anchor Point (compensated)">Anchor</button>
-        <button id="btnQuickCompEach" type="button" class="dock-btn" title="Pre-compose each selected layer trimmed">Comp Each</button>
-        <button id="btnQuickCompAll" type="button" class="dock-btn" title="Pre-compose all selected layers into one trimmed comp">Comp All</button>
-        <button id="btnQuickDecomp" type="button" class="dock-btn dock-btn-accent" title="Un-precompose selected pre-comp layer(s)">Decomp</button>
+        <button id="btnDockAnchor" type="button" class="dock-btn" data-i18n="dock.anchor" data-i18n-title="dock.anchorTitle" title="Center Anchor Point (compensated)">Anchor</button>
+        <button id="btnQuickCompEach" type="button" class="dock-btn" data-i18n="dock.compEach" data-i18n-title="dock.compEachTitle" title="Pre-compose each selected layer trimmed">Comp Each</button>
+        <button id="btnQuickCompAll" type="button" class="dock-btn" data-i18n="dock.compAll" data-i18n-title="dock.compAllTitle" title="Pre-compose all selected layers into one trimmed comp">Comp All</button>
+        <button id="btnQuickDecomp" type="button" class="dock-btn dock-btn-accent" data-i18n="dock.decomp" data-i18n-title="dock.decompTitle" title="Un-precompose selected pre-comp layer(s)">Decomp</button>
       </div>
       <div id="statusBar" class="status-line status-info" role="status" aria-live="polite">
         <span class="status-dot"></span>
-        <span id="statusText" class="status-text">Aether ready.</span>
+        <span id="statusText" class="status-text" data-i18n="status.ready">Aether ready.</span>
       </div>
     </footer>
 
@@ -1517,8 +1522,8 @@
     <div id="settingsBackdrop" class="drawer-backdrop hidden"></div>
     <aside id="settingsDrawer" class="settings-drawer hidden" aria-label="Aether Settings">
       <div class="drawer-header">
-        <h2>Aether Settings</h2>
-        <button id="btnCloseSettings" type="button" class="icon-btn" title="Close Settings">
+        <h2 data-i18n="settings.title">Aether Settings</h2>
+        <button id="btnCloseSettings" type="button" class="icon-btn" data-i18n-title="settings.closeTitle" title="Close Settings">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
           </svg>
@@ -1528,57 +1533,58 @@
       <div class="drawer-body">
         <div class="setting-group">
           <div class="setting-title-row">
-            <label class="setting-label">Hard Beat (Clip Cut)</label>
+            <label class="setting-label" data-i18n="settings.hardBeat">Hard Beat (Clip Cut)</label>
             <span id="lblHardColorName" class="color-name-tag">#1 Red</span>
           </div>
           <div id="gridHardColors" class="swatch-grid"></div>
           <div class="input-row">
-            <label for="inpHardComment">Comment</label>
+            <label for="inpHardComment" data-i18n="settings.comment">Comment</label>
             <input type="text" id="inpHardComment" maxlength="64" placeholder="Hard Beat" />
           </div>
         </div>
 
         <div class="setting-group">
           <div class="setting-title-row">
-            <label class="setting-label">Normal Beat (Effect Hit)</label>
+            <label class="setting-label" data-i18n="settings.normalBeat">Normal Beat (Effect Hit)</label>
             <span id="lblNormalColorName" class="color-name-tag">#9 Green</span>
           </div>
           <div id="gridNormalColors" class="swatch-grid"></div>
           <div class="input-row">
-            <label for="inpNormalComment">Comment</label>
+            <label for="inpNormalComment" data-i18n="settings.comment">Comment</label>
             <input type="text" id="inpNormalComment" maxlength="64" placeholder="Beat" />
           </div>
         </div>
 
         <div class="setting-group">
-          <label class="setting-label">Marker Behavior</label>
+          <label class="setting-label" data-i18n="settings.markerBehavior">Marker Behavior</label>
           <label class="check-row">
             <input type="checkbox" id="chkReplacePrevious" checked />
-            <span>Replace previous beat markers (keeps user markers)</span>
+            <span data-i18n="settings.replacePrev">Replace previous beat markers (keeps user markers)</span>
           </label>
           <label class="check-row">
             <input type="checkbox" id="chkSnapFrames" checked />
-            <span>Snap markers to composition frame rate</span>
+            <span data-i18n="settings.snapFrames">Snap markers to composition frame rate</span>
           </label>
           <label class="check-row">
             <input type="checkbox" id="chkCodecFallback" checked />
-            <span>Fallback to AE Convert Audio on unsupported codecs</span>
+            <span data-i18n="settings.codecFallback">Fallback to AE Convert Audio on unsupported codecs</span>
           </label>
         </div>
 
         <div class="setting-group">
-          <button id="btnClearMarkers" type="button" class="btn btn-danger-outline" title="Delete previously placed Aether beat markers from AE target">Clear Beat Markers in AE</button>
+          <button id="btnClearMarkers" type="button" class="btn btn-danger-outline" data-i18n="settings.clearMarkers" title="Delete previously placed Aether beat markers from AE target">Clear Beat Markers in AE</button>
         </div>
       </div>
 
       <div class="drawer-footer">
-        <button id="btnResetSettings" type="button" class="btn btn-ghost">Reset</button>
-        <button id="btnSaveSettings" type="button" class="btn btn-primary">Done</button>
+        <button id="btnResetSettings" type="button" class="btn btn-ghost" data-i18n="tools.reset">Reset</button>
+        <button id="btnSaveSettings" type="button" class="btn btn-primary" data-i18n="settings.done">Done</button>
       </div>
     </aside>
   </div>
 
   <script src="js/CSInterface.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/dsp.js"></script>
   <script src="js/editorCanvas.js"></script>
   <script src="js/autoV2.js"></script>

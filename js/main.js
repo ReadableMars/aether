@@ -100,6 +100,13 @@
     return document.getElementById(id);
   }
 
+  function tr(key, vars) {
+    if (window.AetherI18n && typeof window.AetherI18n.t === "function") {
+      return window.AetherI18n.t(key, vars);
+    }
+    return key;
+  }
+
   function clamp(v, lo, hi) {
     return v < lo ? lo : (v > hi ? hi : v);
   }
@@ -183,7 +190,7 @@
     if (els.btnApplyEdits) els.btnApplyEdits.disabled = flag;
     if (els.btnClearMarkers) els.btnClearMarkers.disabled = flag;
     if (els.autoSpinner) els.autoSpinner.classList.toggle("hidden", !flag);
-    if (els.txtAutoMarkLabel) els.txtAutoMarkLabel.textContent = flag && label ? label : "Auto Mark";
+    if (els.txtAutoMarkLabel) els.txtAutoMarkLabel.textContent = flag && label ? label : tr("beats.autoMark");
   }
 
   function updateApplyActionUI() {
@@ -396,13 +403,13 @@
     if (syncOk) {
       badge.classList.add("version-sync-ok");
       txt.textContent = "v" + AETHER_VERSION;
-      badge.title = "v" + AETHER_VERSION + " · JS & JSX senkron · Build " + (hostBuild || AETHER_BUILD) + " · " + AETHER_ENGINE;
+      badge.title = tr("msg.syncOk", { ver: AETHER_VERSION, build: hostBuild || AETHER_BUILD }) + " · " + AETHER_ENGINE;
     } else {
       badge.classList.add("version-sync-warn");
-      txt.textContent = "v" + AETHER_VERSION + " · JSX Eski";
+      txt.textContent = "v" + AETHER_VERSION + " · " + tr("msg.jsxOutdated");
       const extra = hostVersion
-        ? ("AE JSX: v" + hostVersion + " != UI v" + AETHER_VERSION + " — Paneli kapatıp yeniden açın")
-        : (detail || "JSX erişilemiyor — Paneli After Effects içinde yenileyin");
+        ? ("AE JSX: v" + hostVersion + " != UI v" + AETHER_VERSION)
+        : (detail || "JSX unavailable");
       badge.title = "v" + AETHER_VERSION + " · " + extra + " · Build " + AETHER_BUILD;
     }
   }
@@ -422,7 +429,7 @@
       }
       updateVersionSyncBadge(false, hostVer, hostBuild, "");
       if (!quiet) {
-        setStatus("Aether v" + AETHER_VERSION + ": JSX senkron değil (" + (hostVer ? ("v" + hostVer) : "eski") + ") — paneli kapatıp açın.", "warn");
+        setStatus(tr("msg.syncWarn", { ver: AETHER_VERSION, host: hostVer ? ("v" + hostVer) : "old" }), "warn");
       }
       return false;
     } catch (e) {
@@ -434,8 +441,8 @@
   async function initHost() {
     try {
       if (!state.cs.isCEP()) {
-        updateVersionSyncBadge(false, "", "", "After Effects host bağlı değil (Preview Mode)");
-        setStatus("Aether v" + AETHER_VERSION + " preview mode — open panel inside After Effects 2024.", "warn");
+        updateVersionSyncBadge(false, "", "", "Preview Mode");
+        setStatus(tr("msg.previewMode", { ver: AETHER_VERSION }), "warn");
         return;
       }
 
@@ -471,9 +478,12 @@
       if (ctxRes && ctxRes.ok && ctxRes.layer) {
         state.comp = ctxRes.comp;
         state.layer = ctxRes.layer;
-        setStatus("Aether ready · " + ctxRes.comp.name + " (" + ctxRes.comp.frameRate.toFixed(2).replace(/\.00$/, "") + " fps)", "info");
+        setStatus(tr("msg.readyComp", {
+          name: ctxRes.comp.name,
+          fps: ctxRes.comp.frameRate.toFixed(2).replace(/\.00$/, "")
+        }), "info");
       } else if (ctxRes && ctxRes.code !== "NOT_IN_CEP") {
-        setStatus("Aether ready — open a comp to begin.", "info");
+        setStatus(tr("msg.readyOpenComp"), "info");
       }
     } catch (err) {
       setStatus("Aether init warning: " + String(err && err.message ? err.message : err), "warn");
@@ -498,7 +508,7 @@
     if (state.busy) return { ok: false, error: "Beat analysis already running." };
     const preferMusicOnly = Boolean(markOpts && markOpts.preferMusicOnly === true);
     stopPlayback();
-    setBusy(true, "Tracking…");
+    setBusy(true, tr("msg.tracking"));
 
     try {
       const ctxRes = await state.cs.evalScriptJSON("PhonkBeatHost.getActiveAudioContext(" + (preferMusicOnly ? "true" : "false") + ")");
@@ -526,7 +536,7 @@
 
         if (ctxRes.ok && state.layer.sourcePath) {
           try {
-            setStatus("Running kick-phase-locked SuperFlux analysis…", "info");
+            setStatus(tr("msg.superflux"), "info");
             const audioCtx = ensureAudioContext();
             const audioBuf = await window.PhonkBeatDSP.readAndDecodeAudioFile(state.layer.sourcePath, audioCtx);
             state.audioBuffer = audioBuf;
@@ -566,7 +576,7 @@
         loadAnalysisIntoEditor(false);
       }
 
-      setBusy(true, "Marking…");
+      setBusy(true, tr("msg.marking"));
       await applyCurrentBeatsToAE();
       return {
         ok: true,
@@ -812,12 +822,12 @@
   /* ------------------------------------------------------------------ */
   async function applyCurrentBeatsToAE() {
     if (state.beats.length === 0) {
-      setStatus("No beats detected in active range. Try raising Density.", "warn");
+      setStatus(tr("msg.noBeats"), "warn");
       return;
     }
 
     const wasBusy = state.busy;
-    if (!wasBusy) setBusy(true, "Applying…");
+    if (!wasBusy) setBusy(true, tr("msg.applying"));
 
     try {
       const payload = {
@@ -859,7 +869,13 @@
         : "";
       const leadTag = state.settings.preHit ? " · Pre-Hit" : "";
       setStatus(
-        "Placed " + res.hardCount + " Cuts & " + res.normalCount + " FX on " + dest + bpmTag + leadTag + ".",
+        tr("msg.placedBeats", {
+          hard: res.hardCount,
+          normal: res.normalCount,
+          dest: dest,
+          bpm: bpmTag,
+          lead: leadTag
+        }),
         "success"
       );
     } catch (err) {
@@ -871,7 +887,7 @@
 
   async function clearMarkersInAE() {
     if (state.busy) return;
-    setBusy(true, "Clearing…");
+    setBusy(true, tr("msg.clearing"));
     try {
       const targetStr = JSON.stringify(state.settings.target);
       const layerIdx = state.layer ? state.layer.index : null;
@@ -882,7 +898,7 @@
         setStatus((res && res.error) ? res.error : "Failed to clear markers.", "error");
         return;
       }
-      setStatus("Cleared " + res.removed + " Aether beat marker" + (res.removed === 1 ? "" : "s") + " (user markers kept).", "info");
+      setStatus(tr("msg.clearedMarkers", { count: res.removed }), "info");
     } catch (err) {
       setStatus("Clear markers error: " + String(err && err.message ? err.message : err), "error");
     } finally {
@@ -1281,9 +1297,9 @@
         return;
       }
       if (res.mode === "each") {
-        setStatus("Pre-composed " + res.count + " layer" + (res.count === 1 ? "" : "s") + " individually (trimmed).", "success");
+        setStatus(tr("msg.precompEach", { count: res.count }), "success");
       } else {
-        setStatus("Pre-composed " + (res.layersCount || res.count) + " selected layer" + ((res.layersCount || res.count) === 1 ? "" : "s") + " into 1 trimmed comp.", "success");
+        setStatus(tr("msg.precompAll", { count: res.layersCount || res.count }), "success");
       }
     } catch (err) {
       setStatus("Pre-Comp error: " + String(err && err.message ? err.message : err), "error");
@@ -1303,8 +1319,10 @@
         setStatus((res && res.error) ? res.error : "Decomp failed.", "error");
         return;
       }
-      const baseMsg = "Decomped " + res.decompedCount + " pre-comp" + (res.decompedCount === 1 ? "" : "s") +
-        " → " + res.extractedLayers + " layer" + (res.extractedLayers === 1 ? "" : "s") + ".";
+      const baseMsg = tr("msg.decompDone", {
+        comps: res.decompedCount,
+        layers: res.extractedLayers
+      });
       if (res.warning) {
         setStatus(baseMsg + " " + res.warning, "warn");
       } else {
@@ -1323,7 +1341,7 @@
       els.aetherVersionBadge.addEventListener("click", function () {
         checkHostVersionSync(false).then(function (synced) {
           if (synced) {
-            setStatus("Aether v" + AETHER_VERSION + " · JS & JSX senkron (Build " + AETHER_BUILD + ").", "success");
+            setStatus(tr("msg.syncOk", { ver: AETHER_VERSION, build: AETHER_BUILD }), "success");
           }
         }).catch(function () {});
       });
@@ -1391,8 +1409,8 @@
         const leadF = fps >= 50 ? 2 : 1;
         setStatus(
           state.settings.preHit
-            ? ("Pre-Hit ON — shifted " + leadF + "f earlier onto transient attack edge.")
-            : "Pre-Hit OFF — locked to exact transient peaks.",
+            ? tr("msg.preHitOn", { lead: leadF })
+            : tr("msg.preHitOff"),
           "info"
         );
       }
@@ -1423,7 +1441,7 @@
       state.deletedAutoTimes = [];
       recomputeBeatsPreservingEdits();
       markPendingEdits();
-      setStatus("Restored auto-detected beats.", "info");
+      setStatus(tr("msg.restoredBeats"), "info");
     });
 
     els.btnOpenSettings.addEventListener("click", openSettings);
@@ -1451,7 +1469,11 @@
         recomputeBeatsPreservingEdits();
         markPendingEdits();
       }
-      setStatus("Aether settings reset to defaults.", "info");
+      setStatus(tr("msg.settingsReset"), "info");
+    });
+
+    window.addEventListener("aether:langchange", function () {
+      requestAnimationFrame(positionTabSlider);
     });
 
     window.addEventListener("keydown", function (evt) {
