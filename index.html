@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether v3.1.0</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+  </div>
+
+  <div id="app" class="panel-root">
+    <!-- Minimal Dark Liquid Glass Top Bar: Brand + v3.1.0 Sync Pill + Actions + 7-Tab Pill -->
+    <header class="nav-bar">
+      <div class="nav-top-row">
+        <div class="nav-brand-group">
+          <div class="brand-mark" title="Aether v3.1.0 — Unified Smart Auto Suite for After Effects">
+            <span class="brand-glyph" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="aetherObsidianBg" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#172236" />
+                    <stop offset="100%" stop-color="#0b0e18" />
+                  </linearGradient>
+                  <linearGradient id="aetherPrismGrad" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7be8ff" />
+                    <stop offset="52%" stop-color="#8da6ff" />
+                    <stop offset="100%" stop-color="#c38bff" />
+                  </linearGradient>
+                  <linearGradient id="aetherPulseGrad" x1="3" y1="14" x2="21" y2="14" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4ee7ff" />
+                    <stop offset="50%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#b98cff" />
+                  </linearGradient>
+                </defs>
+                <rect x="1.2" y="1.2" width="21.6" height="21.6" rx="6.2" fill="url(#aetherObsidianBg)" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" />
+                <path d="M12 3.8L18.9 18.8H15.8L12 10.2L8.2 18.8H5.1L12 3.8Z" fill="url(#aetherPrismGrad)" />
+                <path d="M12 3.8L14.4 9.1L12 10.2L9.6 9.1L12 3.8Z" fill="#ffffff" fill-opacity="0.32" />
+                <path d="M3.2 14.9H7.6L9.4 12.1L11.5 16.9L13.5 12.6L15.1 14.9H20.8" stroke="url(#aetherPulseGrad)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand-name">AETHER</span>
+          </div>
+
+          <button id="aetherVersionBadge" type="button" class="version-badge version-sync-pending" title="v3.1.0 (2027.01.01-v31) · Unified Smart Auto — Checking JSX sync…">
+            <span id="aetherSyncDot" class="version-sync-dot" aria-hidden="true"></span>
+            <span id="aetherVersionText">v3.1.0</span>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <button id="btnHeaderPurge" type="button" class="icon-btn glass-icon icon-btn-purge" title="Purge All Memory &amp; Disk Cache (Shift+Click: Image Cache Only)" aria-label="Purge Cache">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.2 5.8h9.6l-.9 7.7H4.1l-.9-7.7z" />
+              <path d="M6 5.8V3.6A1.4 1.4 0 0 1 7.4 2.2h1.2A1.4 1.4 0 0 1 10 3.6v2.2" />
+              <path d="M2 5.8h12" />
+            </svg>
+          </button>
+
+          <button id="btnOpenSettings" type="button" class="icon-btn glass-icon" title="Aether Settings &amp; Marker Colors" aria-label="Settings">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="2.2" />
+              <path d="M13.2 8a5.2 5.2 0 0 0-.08-.9l1.38-1.08-1.2-2.08-1.64.52a5.2 5.2 0 0 0-1.56-.9L9.8 1.9H7.4l-.3 1.66a5.2 5.2 0 0 0-1.56.9l-1.64-.52-1.2 2.08 1.38 1.08a5.4 5.4 0 0 0 0 1.8L2.7 9.98l1.2 2.08 1.64-.52c.47.38 1 .68 1.56.9l.3 1.66h2.4l.3-1.66c.56-.22 1.09-.52 1.56-.9l1.64.52 1.2-2.08-1.38-1.08c.05-.3.08-.6.08-.9z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mainTabBar" class="tab-switch glass-pill" role="tablist" aria-label="Aether Views">
+        <span id="tabSlider" class="tab-slider" aria-hidden="true"></span>
+        <button id="btnTabAuto" type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="auto">Auto</button>
+        <button id="btnTabHub" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hub">Hub</button>
+        <button id="btnTabFlow" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flow">Flow</button>
+        <button id="btnTabBeats" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beats">Beats</button>
+        <button id="btnTabMotion" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="motion">Motion</button>
+        <button id="btnTabStyle" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="style">Style</button>
+        <button id="btnTabTools" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools">Tools</button>
+      </div>
+    </header>
+
+    <main id="panelStage" class="panel-stage">
+      <!-- ===================== 0. AUTO TAB (UNIFIED SMART AUTO v3.1.0) ===================== -->
+      <section id="tabAuto" class="tab-view" role="tabpanel">
+        <div class="glass-card panel-card auto-hero-card">
+          <div class="card-head">
+            <span class="acc-title">
+              <span>Smart Auto Engine</span>
+            </span>
+            <div class="card-head-right">
+              <span id="txtAutoV2CompMeta" class="engine-pill">Ready</span>
+              <button id="btnAutoV2Scan" type="button" class="icon-btn icon-btn-sm" title="Refresh active composition clips &amp; audio">↻</button>
+            </div>
+          </div>
+
+          <div class="card-body auto-body">
+            <!-- Explicit Media Pickers: Intro Clip, Song & Intro Audio -->
+            <div class="auto-media-box">
+              <div class="auto-media-grid">
+                <label class="vel-field">
+                  <span class="opt-label">Intro Clip</span>
+                  <select id="selAutoV2Intro" class="glass-select" aria-label="Intro Clip">
+                    <option value="auto" selected>Auto-Detect (Smart)</option>
+                    <option value="none">None (Edit Only)</option>
+                  </select>
+                </label>
+                <label class="vel-field">
+                  <span class="opt-label">Song</span>
+                  <select id="selAutoV2Song" class="glass-select" aria-label="Song Audio Track">
+                    <option value="auto" selected>Auto-Detect</option>
+                  </select>
+                </label>
+              </div>
+              <div class="auto-media-subrow">
+                <label class="auto-audio-field" for="selAutoV2IntroAudio">
+                  <span class="opt-label">Intro Audio</span>
+                  <select id="selAutoV2IntroAudio" class="glass-select auto-audio-select" aria-label="Intro Audio Handling">
+                    <option value="keep_duck" selected>Keep Dialogue + Duck Song</option>
+                    <option value="mute">Mute Intro</option>
+                    <option value="isolate_vocals">Isolate Vocals</option>
+                  </select>
+                </label>
+                <button id="btnAutoV2ScanInline" type="button" class="icon-btn icon-btn-sm" title="Refresh active composition clips &amp; audio">↻</button>
+              </div>
+              <div id="txtAutoV2IntroBadge" class="auto-intro-badge">Intro: Scanning composition…</div>
+            </div>
+
+            <!-- 3 Independent Modes -->
+            <div class="field-block">
+              <span class="opt-label">Mode</span>
+              <div id="autoV2ModeBar" class="segmented segmented-pill" role="tablist" aria-label="Auto Edit Mode">
+                <button id="btnAutoModeFull" type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="full">Full Auto</button>
+                <button id="btnAutoModeIntro" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="intro_only">Auto Intro</button>
+                <button id="btnAutoModeEdit" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="edit_only">Edit Only</button>
+              </div>
+            </div>
+
+            <!-- Contextual Start Anchor (Edit Only Mode) -->
+            <div id="autoV2AnchorRow" class="field-block hidden">
+              <span class="opt-label">Start Anchor <span class="head-sub">(preserves layers before anchor)</span></span>
+              <div class="segmented segmented-pill" role="group" aria-label="Edit Only Start Anchor">
+                <button id="btnAutoAnchorIntroEnd" type="button" class="seg-btn active" data-anchor="auto_intro_end">Auto Intro End</button>
+                <button id="btnAutoAnchorCTI" type="button" class="seg-btn" data-anchor="cti">Playhead (CTI)</button>
+                <button id="btnAutoAnchorZero" type="button" class="seg-btn" data-anchor="zero">0.0s</button>
+              </div>
+            </div>
+
+            <!-- Unified Smart Profile Selector (Auto Default + 2 Lightweight Bias Overrides) -->
+            <div class="field-block">
+              <span class="opt-label">Profil</span>
+              <div class="style-pill-grid style-pill-grid-3 profile-pill-grid" role="group" aria-label="Smart Auto Profil">
+                <button id="btnAutoProfileAuto" type="button" class="style-pill-btn profile-pill-auto active" data-profile="auto">
+                  <span class="style-pill-title">✨ Otomatik (Akıllı)</span>
+                  <span class="style-pill-sub">Klip &amp; Şarkı Analizi</span>
+                </button>
+                <button id="btnAutoProfileManga" type="button" class="style-pill-btn" data-profile="manga_brutal">
+                  <span class="style-pill-title">🩸 Manga / Sert</span>
+                  <span class="style-pill-sub">Brutal Geometric</span>
+                </button>
+                <button id="btnAutoProfileAnime" type="button" class="style-pill-btn" data-profile="anime_kinetic">
+                  <span class="style-pill-title">🌊 Anime / Akıcı</span>
+                  <span class="style-pill-sub">Kinetic Flow</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Smart Analysis & Chosen Profile Decision Banner -->
+            <div id="autoSmartDecisionCard" class="smart-decision-card" aria-live="polite">
+              <div class="smart-decision-head">
+                <span class="smart-decision-kicker">Akıllı Analiz · Seçilen Profil</span>
+                <span id="txtAutoDecisionProfile" class="smart-decision-profile-pill">Otomatik Bekleniyor</span>
+              </div>
+              <div id="txtAutoDecisionMedia" class="smart-decision-media">Algılanan Medya: Aktif comp taranıyor…</div>
+              <div id="txtAutoDecisionRecipe" class="smart-decision-chips"></div>
+            </div>
+
+            <!-- Sub-Bass Drop Time Control + Core Quick Toggles (Dynamic CC, Auto SFX, Card Outro) -->
+            <div class="auto-drop-row">
+              <label class="auto-drop-field" for="inpAutoV2DropTime">
+                <span class="opt-label">Drop Time (s)</span>
+                <input type="number" id="inpAutoV2DropTime" class="glass-input auto-drop-input" min="0" max="60" step="0.01" placeholder="Auto DSP" title="Auto-detected sub-bass drop timestamp (editable)" />
+              </label>
+              <button id="btnAutoV2DropCTI" type="button" class="mini-btn" title="Set Drop Time from current After Effects Playhead (CTI)">Set from CTI</button>
+              <button id="btnAutoV2DropReset" type="button" class="mini-btn" title="Reset to automatic sub-bass DSP detection">Auto</button>
+            </div>
+
+            <div class="auto-quick-toggles">
+              <label class="toggle-pill toggle-pill-sm" title="3-Phase Dynamic CC Arc starting cleanly at Intro End (Dark Rim → Mood Shift → High-Key Bloom)">
+                <input type="checkbox" id="chkAutoV2DynamicCC" checked />
+                <span>Dynamic CC</span>
+              </label>
+              <label class="toggle-pill toggle-pill-sm" title="Automatically place peak-aligned Risers, Drop Boom, Whooshes, Glitches &amp; Hits (zero SFX during spoken intro)">
+                <input type="checkbox" id="chkAutoV2SFX" checked />
+                <span>Auto SFX</span>
+              </label>
+              <label class="toggle-pill toggle-pill-sm" title="Spinning White Card Slam → 2f flash → smooth decay to pure black outro">
+                <input type="checkbox" id="chkAutoV2CardOutro" checked />
+                <span>Card Outro</span>
+              </label>
+              <label class="toggle-pill toggle-pill-sm" title="Intro konuşmasını Whisper ile altyazılandır (Varsayılan KAPALI — gömülü altyazılı introlarda çakışmayı önler)">
+                <input type="checkbox" id="chkAutoV2Captions" />
+                <span>Intro Altyazı (Whisper)</span>
+              </label>
+            </div>
+
+            <!-- Primary CTA Row -->
+            <div class="cta-row">
+              <button id="btnAutoV2Run" type="button" class="btn btn-primary btn-lg">
+                <span class="btn-spinner hidden" id="autoV2Spinner"></span>
+                <span id="txtAutoV2RunLabel">Build Smart Auto</span>
+              </button>
+              <button id="btnAutoV2Clear" type="button" class="btn btn-ghost" title="Remove all Aether_* layers &amp; restore raw source clips">Clear Auto</button>
+            </div>
+
+            <!-- Live Progress / Summary Banner -->
+            <div id="autoV2ProgressBox" class="auto-progress-box hidden">
+              <div class="auto-progress-top">
+                <span id="txtAutoV2Progress" class="summary-main">Preparing timeline…</span>
+                <span id="txtAutoV2Pct" class="slider-val">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="autoV2ProgressFill" class="progress-fill" style="width:0%"></div>
+              </div>
+              <div id="txtAutoV2Result" class="summary-sub"></div>
+            </div>
+
+            <!-- Collapsed Advanced Drawer -->
+            <details id="autoV2Advanced" class="glass-accordion inner-accordion">
+              <summary class="accordion-head">
+                <span>Advanced Options</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="auto-adv-grid">
+                  <label class="vel-field">
+                    <span class="opt-label">Target Cuts</span>
+                    <input type="number" id="inpAutoV2MaxCuts" class="glass-input" min="6" max="42" step="1" value="26" />
+                  </label>
+                  <label class="vel-field">
+                    <span class="opt-label">Max Sec (≤35)</span>
+                    <input type="number" id="inpAutoV2MaxSec" class="glass-input" min="8" max="40" step="1" value="35" />
+                  </label>
+                </div>
+
+                <div class="auto-adv-grid">
+                  <label class="vel-field">
+                    <span class="opt-label">Intro Style</span>
+                    <select id="selAutoV2IntroStyle" class="glass-select" aria-label="Intro Style">
+                      <option value="natural" selected>Keep Intro Natural (Default)</option>
+                      <option value="cinematic">Cinematic + Tilt Build</option>
+                      <option value="rapid_hook">Rapid Hook Slideshow (0.45s)</option>
+                    </select>
+                  </label>
+                  <label class="vel-field">
+                    <span class="opt-label">Drop Hook Title</span>
+                    <input type="text" id="inpAutoV2DropHook" class="glass-input" maxlength="32" placeholder="Optional Serif Hook…" />
+                  </label>
+                </div>
+
+                <div class="auto-toggles-grid">
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2NoRepeat" checked />
+                    <span>No Repeat</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2Zoom" checked />
+                    <span>Zoom Adj</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2FX" checked />
+                    <span>FX Trans</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2Shake" checked />
+                    <span>Beat Shake</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2CC" checked />
+                    <span>Pro CC</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2TiltRamp" checked />
+                    <span>Pre-Drop Tilt</span>
+                  </label>
+                  <label class="toggle-pill toggle-pill-sm">
+                    <input type="checkbox" id="chkAutoV2Twixtor" checked />
+                    <span>Twixtor Vel</span>
+                  </label>
+                </div>
+
+                <div class="auto-adv-grid">
+                  <label class="vel-field">
+                    <span class="opt-label">Speech Lang</span>
+                    <select id="selAutoV2Lang" class="glass-select" aria-label="Speech Recognition Language">
+                      <option value="auto" selected>Auto Detect</option>
+                      <option value="en">English</option>
+                      <option value="ja">Japanese</option>
+                      <option value="tr">Turkish</option>
+                    </select>
+                  </label>
+                  <label class="vel-field">
+                    <span class="opt-label">STT Key (Optional)</span>
+                    <input type="password" id="inpAutoV2ApiKey" class="glass-input" placeholder="Local Whisper default" autocomplete="off" />
+                  </label>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 1. HUB TAB (AIRY CONTROL CENTER + COLLAPSED VELOCITY) ===================== -->
+      <section id="tabHub" class="tab-view hidden" role="tabpanel">
+        <div class="hub-stack">
+          <!-- Sleek 1-Row Quick Create -->
+          <div class="glass-card panel-card">
+            <div class="card-head">
+              <span>Quick Create</span>
+              <span class="head-sub">Trimmed to selection / work area</span>
+            </div>
+            <div class="card-body card-body-compact">
+              <div class="create-row-5">
+                <button id="btnCreateAdj" type="button" class="tile-btn tile-compact" title="Create Adjustment Layer">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5z" fill="currentColor" fill-opacity="0.32"/></svg>
+                  <span>Adj</span>
+                </button>
+                <button id="btnCreateNull" type="button" class="tile-btn tile-compact" title="Create Null Object">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="3" y="3" width="10" height="10" rx="2" stroke-dasharray="2.4 2"/></svg>
+                  <span>Null</span>
+                </button>
+                <button id="btnCreateSolid" type="button" class="tile-btn tile-compact" title="Create Dark Solid">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="2.8" y="2.8" width="10.4" height="10.4" rx="2.2" fill="currentColor" fill-opacity="0.22"/></svg>
+                  <span>Solid</span>
+                </button>
+                <button id="btnCreateText" type="button" class="tile-btn tile-compact" title="Create Centered Text Layer">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5h9M8 3.5v9M6 12.5h4"/></svg>
+                  <span>Text</span>
+                </button>
+                <button id="btnCreateNullParent" type="button" class="tile-btn tile-compact tile-accent" title="Create Null at selected center &amp; parent selected layers">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/><rect x="8.5" y="8.5" width="5" height="5" rx="1.2"/><path d="M8 5.2h2.2a1 1 0 0 1 1 1V8.5"/></svg>
+                  <span>Parent</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleek 4-Tile Layer Ops + Compact Flags Strip -->
+          <div class="glass-card panel-card">
+            <div class="card-head">
+              <span>Layer Ops</span>
+              <div class="seq-inline" title="Sequence selected layers back-to-back with overlap frames">
+                <button id="btnOpSequence" type="button" class="mini-pill" title="Sequence selected layers with overlap">Sequence</button>
+                <input type="number" id="inpSeqOverlap" class="mini-num-input" min="0" max="120" step="1" value="0" aria-label="Sequence Overlap Frames" />
+                <span class="head-sub">f</span>
+              </div>
+            </div>
+            <div class="card-body card-body-compact">
+              <div class="ops-row-4">
+                <button id="btnOpFitFill" type="button" class="tile-btn tile-compact" title="Cover-scale selected layer(s) to comp">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+                  <span>Fit</span>
+                </button>
+                <button id="btnOpSplitCTI" type="button" class="tile-btn tile-compact" title="Split selected layer(s) at CTI">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M8 2v12"/><path d="M2.5 5.5h3v5h-3zM10.5 5.5h3v5h-3z"/></svg>
+                  <span>Split</span>
+                </button>
+                <button id="btnOpMotionTile" type="button" class="tile-btn tile-compact" title="1-Click Motion Tile (200% + Mirror Edges)">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><rect x="2.5" y="2.5" width="11" height="11" rx="1.6"/><path d="M8 2.5v11M2.5 8h11"/></svg>
+                  <span>Tile</span>
+                </button>
+                <button id="btnOpReverse" type="button" class="tile-btn tile-compact" title="Reverse selected layer(s) in-place">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 4.5L7 8l4.5 3.5v-7z"/><path d="M5 4.5v7"/></svg>
+                  <span>Reverse</span>
+                </button>
+              </div>
+
+              <div class="flags-strip" role="group" aria-label="Layer Flags">
+                <button id="btnFlagMoBlur" type="button" class="mini-pill" title="Toggle Motion Blur">MoBlur</button>
+                <button id="btnFlagFrameBlend" type="button" class="mini-pill" title="Toggle Pixel Motion Frame Blending">Blend</button>
+                <button id="btnFlag3D" type="button" class="mini-pill" title="Toggle 3D Layer switch">3D</button>
+                <button id="btnFlagTimeRemap" type="button" class="mini-pill" title="Toggle Time Remapping">Remap</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Velocity / HyperSpeed Collapsible Accordion (Collapsed by Default!) -->
+          <details class="glass-card glass-accordion">
+            <summary class="accordion-head">
+              <span class="acc-title">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-6 4.5-8 6-8s2.5 4 6 4"/></svg>
+                <span>Velocity · HyperSpeed</span>
+              </span>
+              <span class="engine-pill">Zero Black Frames</span>
+            </summary>
+            <div class="card-body">
+              <div class="vel-inputs-grid">
+                <label class="vel-field">
+                  <span class="opt-label">Start %</span>
+                  <input type="number" id="inpVelStart" class="glass-input" min="10" max="2000" step="10" value="200" />
+                </label>
+                <label class="vel-field">
+                  <span class="opt-label">Mid / Slow %</span>
+                  <input type="number" id="inpVelMid" class="glass-input" min="5" max="1000" step="5" value="40" />
+                </label>
+                <label class="vel-field">
+                  <span class="opt-label">Step (f)</span>
+                  <input type="number" id="inpVelStep" class="glass-input" min="1" max="60" step="1" value="3" />
+                </label>
+                <label class="vel-field vel-field-wide">
+                  <span class="opt-label">Target</span>
+                  <select id="selVelTarget" class="glass-select" aria-label="Velocity Target">
+                    <option value="twixtor_speed" selected>Twixtor Speed %</option>
+                    <option value="twixtor_frame">Twixtor Frame Num</option>
+                    <option value="time_remap">AE Time Remap</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="cta-row">
+                <button id="btnVelApply" type="button" class="btn btn-primary" title="Apply clamped Fast → Slow → Fast velocity keyframes">
+                  <span class="btn-spinner hidden" id="hubVelSpinner"></span>
+                  <span>Apply Velocity</span>
+                </button>
+                <button id="btnVelSmooth" type="button" class="btn btn-ghost" title="Apply silky 78% Bezier ease">Smooth</button>
+                <button id="btnVelAddTwixtor" type="button" class="btn btn-ghost" title="Add Twixtor with Motion Weighted Blend">+ Twixtor</button>
+              </div>
+
+              <div class="nudge-bar" role="group" aria-label="Keyframe and Layer Nudger">
+                <span class="opt-label">Nudge</span>
+                <div class="nudge-pills">
+                  <button id="btnNudgeM5" type="button" class="mini-btn" title="Nudge -5 frames">← 5f</button>
+                  <button id="btnNudgeM1" type="button" class="mini-btn" title="Nudge -1 frame">← 1f</button>
+                  <button id="btnNudgeP1" type="button" class="mini-btn" title="Nudge +1 frame">1f →</button>
+                  <button id="btnNudgeP5" type="button" class="mini-btn" title="Nudge +5 frames">5f →</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================== 2. FLOW TAB (CUBIC BEZIER GRAPH EDITOR) ===================== -->
+      <section id="tabFlow" class="tab-view hidden" role="tabpanel">
+        <div class="bento-grid bento-flow">
+          <div class="glass-card panel-card flow-editor-card">
+            <div class="card-head">
+              <span id="txtFlowCurveName" class="flow-active-title">twitch zoom</span>
+              <input type="text" id="inpFlowValues" class="flow-coord-input" value="0.11, 0.53, 0.91, 0.44" aria-label="Cubic Bezier Coordinates" title="Edit x1, y1, x2, y2 (Shift-drag handles to snap 0.05)" />
+            </div>
+
+            <div class="flow-canvas-wrap">
+              <canvas id="flowGraphCanvas"></canvas>
+              <span class="flow-hint-tag">Shift: Snap 0.05</span>
+            </div>
+
+            <div class="flow-controls-body">
+              <div class="flow-switch-row">
+                <div class="segmented segmented-pill" role="tablist" aria-label="Flow Apply Mode">
+                  <button id="btnFlowModeKeys" type="button" class="seg-btn active" role="tab" aria-selected="true">Keys</button>
+                  <button id="btnFlowModeExps" type="button" class="seg-btn" role="tab" aria-selected="false">Exps</button>
+                </div>
+
+                <div class="segmented segmented-pill" role="group" aria-label="Ease Direction">
+                  <button id="btnFlowDirIn" type="button" class="seg-btn" title="Ease In ([x1, y1, 1, 1])">In</button>
+                  <button id="btnFlowDirBoth" type="button" class="seg-btn active" title="Ease In-Out ([x1, y1, x2, y2])">In-Out</button>
+                  <button id="btnFlowDirOut" type="button" class="seg-btn" title="Ease Out ([0, 0, x2, y2])">Out</button>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button id="btnFlowApply" type="button" class="btn btn-primary" title="Apply cubic Bezier curve to selected keyframes in After Effects">
+                  <span class="btn-spinner hidden" id="flowApplySpinner"></span>
+                  <span>APPLY</span>
+                </button>
+                <button id="btnFlowRead" type="button" class="btn btn-ghost" title="Read cubic Bezier [x1, y1, x2, y2] from selected AE keyframes">READ</button>
+                <button id="btnFlowSaveCurve" type="button" class="btn btn-ghost btn-icon-txt" title="Save current curve to My Flow Curves">+ Save</button>
+              </div>
+
+              <button id="btnFlowClearExpr" type="button" class="btn btn-ghost btn-sm btn-full hidden" title="Remove Flow expression from selected properties">Clear Flow Expression</button>
+
+              <div id="flowSaveRow" class="flow-save-row hidden">
+                <input type="text" id="inpFlowSaveName" class="search-input search-input-sm" maxlength="32" placeholder="Curve name…" />
+                <button id="btnFlowSaveConfirm" type="button" class="mini-btn pill-cyan">Save</button>
+                <button id="btnFlowSaveCancel" type="button" class="mini-btn">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card panel-card flow-library-card">
+            <div class="card-head">
+              <span>Curves <span id="txtFlowCount" class="count-pill">26</span></span>
+              <div class="card-head-right">
+                <input type="file" id="inpFlowImportFile" accept=".json,.flow" class="hidden" />
+                <button id="btnFlowImport" type="button" class="mini-btn" title="Import curves from .json or .flow file">Import</button>
+                <button id="btnFlowExport" type="button" class="mini-btn" title="Export My Flow Curves as JSON">Export</button>
+              </div>
+            </div>
+
+            <div class="flow-filter-bar" role="group" aria-label="Flow Curve Collections">
+              <button id="btnFlowFilterAll" type="button" class="mini-pill active">All</button>
+              <button id="btnFlowFilterMy" type="button" class="mini-pill">My Flow</button>
+              <button id="btnFlowFilterMixtape" type="button" class="mini-pill">Mixtape</button>
+              <button id="btnFlowFilterStd" type="button" class="mini-pill">Standard</button>
+            </div>
+
+            <div id="flowPresetGrid" class="flow-preset-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 3. BEATS TAB ===================== -->
+      <section id="tabBeats" class="tab-view hidden" role="tabpanel">
+        <div class="beats-bar">
+          <div class="segmented segmented-pill" role="group" aria-label="Marker Target">
+            <button id="btnTargetComp" type="button" class="seg-btn active" data-target="comp" title="Place markers on active Composition">Comp</button>
+            <button id="btnTargetLayer" type="button" class="seg-btn" data-target="layer" title="Place markers on selected Audio Layer">Layer</button>
+          </div>
+
+          <label class="toggle-pill" title="Restrict beat detection and markers to the Composition Work Area">
+            <input type="checkbox" id="chkWorkArea" />
+            <span>Work Area</span>
+          </label>
+
+          <label class="toggle-pill toggle-pill-accent" title="Auto Pre-Hit: shifts markers 1 frame (or 2 frames at 50+ fps) onto transient attack edge">
+            <input type="checkbox" id="chkPreHit" checked />
+            <span>Pre-Hit</span>
+          </label>
+        </div>
+
+        <div class="editor-hero glass-card">
+          <div class="transport-strip">
+            <div class="transport-left">
+              <button id="btnPlayPause" type="button" class="transport-btn" title="Play / Pause Preview (Space)" disabled>
+                <svg id="iconPlay" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+                  <path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z" />
+                </svg>
+                <svg id="iconPause" class="hidden" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+                  <rect x="2" y="1.5" width="2.8" height="9" rx="0.5" />
+                  <rect x="7.2" y="1.5" width="2.8" height="9" rx="0.5" />
+                </svg>
+              </button>
+              <span id="txtTimecode" class="timecode">00:00:00</span>
+            </div>
+
+            <div class="transport-right">
+              <button id="btnSyncCTI" type="button" class="mini-btn" title="Sync playhead to AE CTI (Shift+Click: jump AE to playhead)">Sync CTI</button>
+              <div class="zoom-group">
+                <button id="btnZoomOut" type="button" class="mini-btn" title="Zoom Out">−</button>
+                <button id="btnZoomIn" type="button" class="mini-btn" title="Zoom In">+</button>
+              </div>
+              <span class="help-tip" tabindex="0" aria-label="Editor shortcuts">
+                ?
+                <span class="help-popover" role="tooltip">
+                  <strong>Editor Shortcuts</strong>
+                  <span>Click empty — Add FX beat (Shift: Cut)</span>
+                  <span>Drag pin — Fine-tune frame timing</span>
+                  <span>Click pin — Toggle Cut ↔ FX</span>
+                  <span>Right / Alt+Click pin — Delete</span>
+                  <span>Wheel — Zoom · Shift+Wheel — Pan</span>
+                  <span>Space — Play / Pause preview</span>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="beatEditorCanvas"></canvas>
+            <div id="canvasEmptyOverlay" class="canvas-empty">
+              <div class="canvas-empty-title">Aether · Beat Engine</div>
+              <div class="canvas-empty-sub">Select an audio layer in After Effects and click <strong>Auto Mark</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-strip glass-card">
+          <div class="density-header">
+            <div class="density-title-wrap">
+              <span class="density-label">Density</span>
+              <span id="txtDensityMode" class="mode-tag">Balanced</span>
+            </div>
+            <div class="live-badges">
+              <span class="count-badge">
+                <span id="dotHard" class="color-dot"></span><strong id="cntHard">0</strong> Cuts
+                <span class="sep">·</span>
+                <span id="dotNormal" class="color-dot"></span><strong id="cntNormal">0</strong> FX
+              </span>
+              <span id="pillBpm" class="bpm-pill hidden">-- BPM</span>
+            </div>
+          </div>
+
+          <div class="density-slider-wrap">
+            <input type="range" id="rngDensity" min="0" max="100" step="1" value="35" aria-label="Beat Density" />
+            <div class="density-scale">
+              <span>Minimal</span>
+              <span>Balanced</span>
+              <span>Detailed</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button id="btnAutoMark" type="button" class="btn btn-primary" title="Kick-phase-locked SuperFlux auto-detect and place clean edit markers in After Effects">
+              <span class="btn-spinner hidden" id="autoSpinner"></span>
+              <span id="txtAutoMarkLabel">Auto Mark</span>
+            </button>
+            <button id="btnApplyEdits" type="button" class="btn btn-apply hidden" title="Apply your edits to After Effects">Apply</button>
+            <button id="btnResetEdits" type="button" class="icon-btn hidden" title="Discard manual canvas edits">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8a5 5 0 1 0 1.4-3.5L2.5 6.4" />
+                <path d="M2.5 2.8v3.6h3.6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 4. MOTION TAB (ZOOM | SHAKE | FX) ===================== -->
+      <section id="tabMotion" class="tab-view hidden" role="tabpanel" data-active-sub="zoom">
+        <div class="subtab-bar">
+          <div id="motionSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Motion Mode">
+            <button id="btnSubZoom" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="zoom">Zoom</button>
+            <button id="btnSubShake" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="shake">Shake</button>
+            <button id="btnSubFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="fx">FX</button>
+          </div>
+        </div>
+
+        <!-- MOTION > ZOOM SUB-VIEW -->
+        <div id="motionZoomView" class="sub-view is-active-sub" data-sub-panel="zoom">
+          <div class="glass-card panel-card">
+            <div class="card-head">
+              <span>Per-Clip Auto Zoom</span>
+              <span class="engine-pill">Clamped ≥ 108%</span>
+            </div>
+
+            <div class="card-body">
+              <div class="field-block">
+                <span class="opt-label">Zoom Preset</span>
+                <div class="chip-grid chip-grid-2" role="group" aria-label="Zoom Mode">
+                  <button id="btnZoomModeMix" type="button" class="chip-btn active" data-mode="auto_mix">Auto Mix</button>
+                  <button id="btnZoomModeOut" type="button" class="chip-btn" data-mode="zoom_out">Zoom Out</button>
+                  <button id="btnZoomModeIn" type="button" class="chip-btn" data-mode="zoom_in">Zoom In</button>
+                  <button id="btnZoomModeFlow" type="button" class="chip-btn" data-mode="in_out_flow">In + Out Flow</button>
+                  <button id="btnZoomModeSmoothFlow" type="button" class="chip-btn chip-span-2" data-mode="smooth_flow">✦ Smooth Flow (150° · 1.24 → 1.08 → 1.15 → 1.24)</button>
+                  <button id="btnZoomModeBeatStep" type="button" class="chip-btn chip-span-2" data-mode="beat_step">✦ Face-Locked Beat Step (1.0 → 0.86 → 0.74 → 0.62)</button>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button id="btnApplyZoom" type="button" class="btn btn-primary">
+                  <span class="btn-spinner hidden" id="zoomApplySpinner"></span>
+                  <span>Apply Auto Zoom</span>
+                </button>
+                <button id="btnRemoveZooms" type="button" class="btn btn-ghost">Remove</button>
+              </div>
+
+              <details class="glass-accordion inner-accordion">
+                <summary class="accordion-head">
+                  <span>Advanced Settings</span>
+                </summary>
+                <div class="accordion-body">
+                  <div class="field-block">
+                    <span class="opt-label">Focus Target</span>
+                    <div class="segmented segmented-pill" role="group" aria-label="Zoom Focus Target">
+                      <button id="btnZoomFocusCenter" type="button" class="seg-btn" data-focus="center">Center</button>
+                      <button id="btnZoomFocusUpper" type="button" class="seg-btn active" data-focus="upper">Face / Upper</button>
+                      <button id="btnZoomFocusAuto" type="button" class="seg-btn" data-focus="auto_subject">Auto Subject</button>
+                    </div>
+                  </div>
+
+                  <div class="field-block">
+                    <span class="opt-label">Intensity</span>
+                    <div class="segmented segmented-pill" role="group" aria-label="Zoom Intensity">
+                      <button id="btnZoomIntSubtle" type="button" class="seg-btn" data-intensity="subtle">Subtle</button>
+                      <button id="btnZoomIntMedium" type="button" class="seg-btn active" data-intensity="medium">Medium</button>
+                      <button id="btnZoomIntPunchy" type="button" class="seg-btn" data-intensity="punchy">Punchy</button>
+                    </div>
+                  </div>
+
+                  <div class="field-block">
+                    <span class="opt-label">Scope</span>
+                    <div class="segmented segmented-pill" role="group" aria-label="Zoom Scope">
+                      <button id="btnZoomScopeAll" type="button" class="seg-btn active" data-scope="all">All Clips</button>
+                      <button id="btnZoomScopeSelected" type="button" class="seg-btn" data-scope="selected">Selected Clips</button>
+                    </div>
+                  </div>
+
+                  <div id="zoomSummaryBox" class="info-banner">
+                    <div id="txtZoomSummary" class="summary-main">Clamped Native Transform (Scale ≥ 108%) · Face / Upper</div>
+                    <div id="txtZoomSub" class="summary-sub">Motion Tile 160% Mirror + Shutter 160° · Clamped Anchor/Position.</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOTION > SHAKE SUB-VIEW -->
+        <div id="motionShakeView" class="sub-view hidden" data-sub-panel="shake" hidden>
+          <div class="segmented segmented-pill shake-mode-bar" role="tablist" aria-label="Shake Engine Mode">
+            <button id="btnShakeModeAuto" type="button" class="seg-btn active" role="tab" aria-selected="true" data-shake-mode="auto">✦ Auto Shake</button>
+            <button id="btnShakeModePreset" type="button" class="seg-btn" role="tab" aria-selected="false" data-shake-mode="preset">Custom Preset (.ffx)</button>
+          </div>
+
+          <!-- AUTO SHAKE -->
+          <div id="shakeAutoPane" class="sub-pane">
+            <div class="glass-card panel-card">
+              <div class="card-head">
+                <span>Hard Impact Auto Shake</span>
+                <span class="engine-pill">Reflect · 90% Ease</span>
+              </div>
+
+              <div class="card-body">
+                <div class="field-block">
+                  <span class="opt-label">Shake Style</span>
+                  <div class="chip-grid chip-grid-2" role="group" aria-label="Auto Shake Style">
+                    <button id="btnShakeStyleMix" type="button" class="chip-btn active" data-style="auto_mix">Auto Mix</button>
+                    <button id="btnShakeStylePunch" type="button" class="chip-btn" data-style="impact_punch">Impact Punch</button>
+                    <button id="btnShakeStyleWhip" type="button" class="chip-btn" data-style="whip_slide">Whip Slide</button>
+                    <button id="btnShakeStyleBounce" type="button" class="chip-btn" data-style="subtle_bounce">Subtle Bounce</button>
+                    <button id="btnShakeStyleFlowMicro" type="button" class="chip-btn chip-span-2" data-style="flow_micro_punch">✦ Flow Micro-Punch (Crisp 10f · MoBlur 0.12)</button>
+                  </div>
+                </div>
+
+                <div class="cta-row">
+                  <button id="btnApplyAutoShake" type="button" class="btn btn-primary">
+                    <span class="btn-spinner hidden" id="autoShakeSpinner"></span>
+                    <span>Apply Auto Shake</span>
+                  </button>
+                  <button id="btnClearAutoShakes" type="button" class="btn btn-ghost">Clear</button>
+                </div>
+
+                <details class="glass-accordion inner-accordion">
+                  <summary class="accordion-head">
+                    <span>Advanced Settings</span>
+                  </summary>
+                  <div class="accordion-body">
+                    <div class="field-block">
+                      <span class="opt-label">Intensity</span>
+                      <div class="segmented segmented-pill" role="group" aria-label="Auto Shake Intensity">
+                        <button id="btnShakeIntLow" type="button" class="seg-btn" data-intensity="low">Low</button>
+                        <button id="btnShakeIntMed" type="button" class="seg-btn active" data-intensity="medium">Med</button>
+                        <button id="btnShakeIntHeavy" type="button" class="seg-btn" data-intensity="heavy">Heavy</button>
+                      </div>
+                    </div>
+
+                    <div class="opt-row">
+                      <span class="opt-label">Scope</span>
+                      <div class="segmented segmented-pill">
+                        <button id="btnAutoShakeScopeAll" type="button" class="seg-btn active">All Clips</button>
+                        <button id="btnAutoShakeScopeSel" type="button" class="seg-btn">Selected</button>
+                      </div>
+                      <label class="toggle-pill toggle-pill-sm">
+                        <input type="checkbox" id="chkAutoShakeWorkArea" />
+                        <span>Work Area</span>
+                      </label>
+                    </div>
+
+                    <div class="scene-checks">
+                      <label class="check-row compact-check">
+                        <input type="checkbox" id="chkAutoShakeTrim" checked />
+                        <span>Trim Overlaps (prevent double shake)</span>
+                      </label>
+                      <label class="check-row compact-check">
+                        <input type="checkbox" id="chkAutoShakeFlash" checked />
+                        <span>Impact Exposure Flash (+1.4 → 0 · bright-safe)</span>
+                      </label>
+                    </div>
+
+                    <div id="autoShakeSummaryBox" class="info-banner">
+                      <div id="txtAutoShakeSummary" class="summary-main">Crisp Beat Shake · MoBlur ≤ 0.18 · De-Conflicted</div>
+                      <div id="txtAutoShakeSub" class="summary-sub">Tile 220% → Overscan 118%→100% → S_Shake (Reflect).</div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOM PRESET (.FFX) SHAKE MODE -->
+          <div id="shakePresetPane" class="sub-pane hidden" hidden>
+            <div class="glass-card panel-card">
+              <div class="card-head">
+                <span>Shake .ffx Presets</span>
+                <div class="card-head-right">
+                  <span id="txtShakePresetCount" class="count-pill">0</span>
+                  <button id="btnRefreshShakePresets" type="button" class="icon-btn icon-btn-sm" title="Refresh indexed .ffx presets">↻</button>
+                </div>
+              </div>
+              <div class="card-body card-body-compact">
+                <input type="text" id="inpShakeSearch" class="search-input search-input-sm" placeholder="Filter shake .ffx preset…" autocomplete="off" />
+
+                <div class="selected-preset-strip">
+                  <span class="opt-label">Picked</span>
+                  <span id="txtShakeSelected" class="selected-preset-name muted">None selected</span>
+                </div>
+
+                <div id="shakePresetList" class="preset-chip-grid scroll-compact"></div>
+
+                <div class="cta-row">
+                  <button id="btnApplyShake" type="button" class="btn btn-primary" disabled>
+                    <span class="btn-spinner hidden" id="shakeApplySpinner"></span>
+                    <span>Apply Shake to Cuts</span>
+                  </button>
+                  <button id="btnClearShakes" type="button" class="btn btn-ghost">Clear</button>
+                </div>
+
+                <details class="glass-accordion inner-accordion">
+                  <summary class="accordion-head"><span>Advanced Settings</span></summary>
+                  <div class="accordion-body">
+                    <div class="opt-row">
+                      <span class="opt-label">Align</span>
+                      <div class="segmented segmented-pill">
+                        <button id="btnAlignAuto" type="button" class="seg-btn active">Auto (Peak)</button>
+                        <button id="btnAlignCut" type="button" class="seg-btn">At Cut</button>
+                        <button id="btnAlignCenter" type="button" class="seg-btn">Center</button>
+                      </div>
+                    </div>
+                    <div class="opt-row">
+                      <span class="opt-label">Scope</span>
+                      <div class="segmented segmented-pill">
+                        <button id="btnScopeAll" type="button" class="seg-btn active">All Clips</button>
+                        <button id="btnScopeSelected" type="button" class="seg-btn">Selected</button>
+                      </div>
+                      <label class="toggle-pill toggle-pill-sm">
+                        <input type="checkbox" id="chkShakeWorkArea" />
+                        <span>Work Area</span>
+                      </label>
+                    </div>
+                    <label class="check-row compact-check">
+                      <input type="checkbox" id="chkShakeTrimOverlaps" checked />
+                      <span>Trim Overlaps &amp; Force Reflect Edges</span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOTION > FX SUB-VIEW -->
+        <div id="motionFXView" class="sub-view hidden" data-sub-panel="fx" hidden>
+          <div class="glass-card panel-card">
+            <div class="card-head">
+              <span>Pro Transitions</span>
+              <button id="btnFXAutoMix" type="button" class="mini-pill active" title="Cycle transitions automatically across cuts">Mixtape Auto</button>
+            </div>
+
+            <div class="card-body">
+              <div id="fxBuiltinBlock" class="field-block">
+                <div class="slider-head">
+                  <span class="opt-label">Transition Suite</span>
+                  <span id="txtFXSelectedCount" class="slider-val">Mixtape &amp; MMV Shuffle</span>
+                </div>
+                <div class="segmented segmented-pill" role="group" aria-label="FX Preset Suite">
+                  <button id="btnFXSuiteProV3" type="button" class="seg-btn active" data-suite="pro_v3">✦ Pro v3 (12)</button>
+                  <button id="btnFXSuiteAggressive" type="button" class="seg-btn" data-suite="aggressive">🔥 Overdrive (5)</button>
+                  <button id="btnFXSuiteMixtape" type="button" class="seg-btn" data-suite="mixtape">Mixtape (11)</button>
+                  <button id="btnFXSuiteSmoothFlow" type="button" class="seg-btn" data-suite="smooth_flow">Flow (5)</button>
+                </div>
+                <div id="fxProV3Chips" class="chip-grid chip-grid-2 chip-scroll-compact" role="group" aria-label="Aether v3 Pro FX Picker">
+                  <button id="btnFXV3CardFlip" type="button" class="chip-btn chip-xs" data-fx="card_flip_3d">✦ 3D Y-Card Flip</button>
+                  <button id="btnFXV3SquareInset" type="button" class="chip-btn chip-xs" data-fx="square_inset_pincushion">✦ Square Inset Pincushion</button>
+                  <button id="btnFXV3GlassShatter" type="button" class="chip-btn chip-xs" data-fx="glass_shatter_2stage">💥 2-Stage Glass Shatter</button>
+                  <button id="btnFXV3LightBeam" type="button" class="chip-btn chip-xs" data-fx="light_beam_wipe">⚡ Light-Beam Wipe</button>
+                  <button id="btnFXV3CircIris" type="button" class="chip-btn chip-xs" data-fx="circular_iris">◎ Circular Iris Hold</button>
+                  <button id="btnFXV3SplitRed" type="button" class="chip-btn chip-xs" data-fx="split_slide_red">🩸 Split + 6f Red Flash</button>
+                  <button id="btnFXV3Spin180" type="button" class="chip-btn chip-xs" data-fx="spin_flip_180">🌀 180° Edge-Stretch Spin</button>
+                  <button id="btnFXV3UnfoldX" type="button" class="chip-btn chip-xs" data-fx="unfold_x_cutout">▤ Scale-X Panel Unfold</button>
+                  <button id="btnFXV3ScaleRecoil" type="button" class="chip-btn chip-xs" data-fx="scale_wipe_whip">⚡ Scale Wipe Whip/Recoil</button>
+                  <button id="btnFXV3CrossBridge" type="button" class="chip-btn chip-xs" data-fx="brutal_cross_bridge">🎞 3-Stage Cross-Negatif</button>
+                  <button id="btnFXV3PixelMelt" type="button" class="chip-btn chip-xs" data-fx="pixel_melt_sort">💧 Vertical Pixel Melt</button>
+                  <button id="btnFXV3Sakuga" type="button" class="chip-btn chip-xs" data-fx="sakuga_2f">⚔ Dual 2f Sakuga Impact</button>
+                </div>
+                <div id="fxAggressiveChips" class="chip-grid chip-grid-2 hidden" role="group" aria-label="Aggressive Overdrive FX Picker">
+                  <button id="btnFXAggOptics" type="button" class="chip-btn chip-xs" data-fx="aggressive_optics_zoom">🔥 Optics Zoom Slam</button>
+                  <button id="btnFXAggWhip" type="button" class="chip-btn chip-xs" data-fx="hyper_whip_tilt">⚡ Hyper Whip + Tilt</button>
+                  <button id="btnFXAggGlitch" type="button" class="chip-btn chip-xs" data-fx="aggressive_glitch_tear">💥 Glitch Tear (Safe)</button>
+                  <button id="btnFXAggSpin" type="button" class="chip-btn chip-xs" data-fx="power_spin_whip">🌀 Power Spin (±55°)</button>
+                  <button id="btnFXAggPiP" type="button" class="chip-btn chip-xs chip-span-2" data-fx="manga_pip_slam">✦ Manga Panel PiP Slam (2px Border)</button>
+                </div>
+                <div id="fxMixtapeChips" class="chip-grid chip-grid-2 chip-scroll-compact hidden" role="group" aria-label="Mixtape FX Picker">
+                  <button id="btnFXEmbossHit" type="button" class="chip-btn chip-xs" data-fx="emboss_beat_hit">✦ Emboss Beat Hit</button>
+                  <button id="btnFXOpticsTunnel" type="button" class="chip-btn chip-xs" data-fx="optics_tunnel_zoom">✦ Optics Tunnel</button>
+                  <button id="btnFXVertSplit" type="button" class="chip-btn chip-xs" data-fx="vertical_split_slide">✦ Vertical Split</button>
+                  <button id="btnFXPreDropTilt" type="button" class="chip-btn chip-xs" data-fx="predrop_tilt_ramp">✦ 90°/180° Tilt Ramp</button>
+                  <button id="btnFXBounceSlide" type="button" class="chip-btn chip-xs" data-fx="whip_lr">Whip Slide L/R</button>
+                  <button id="btnFXWhipUD" type="button" class="chip-btn chip-xs" data-fx="whip_ud">Whip Slide U/D</button>
+                  <button id="btnFXPullZoom" type="button" class="chip-btn chip-xs" data-fx="zoom_slam_2half">Zoom Slam</button>
+                  <button id="btnFXWhiteBar" type="button" class="chip-btn chip-xs" data-fx="spin_whip_2half">Spin Whip</button>
+                  <button id="btnFXSlideUp" type="button" class="chip-btn chip-xs" data-fx="pip_popup">PiP Pop-Up</button>
+                  <button id="btnFXCirclePortal" type="button" class="chip-btn chip-xs" data-fx="circle_portal">Circle Portal</button>
+                  <button id="btnFXDiagSplit" type="button" class="chip-btn chip-xs chip-span-2" data-fx="diag_split">Diagonal Split Reveal</button>
+                </div>
+                <div id="fxSmoothFlowChips" class="chip-grid chip-grid-2 hidden" role="group" aria-label="Smooth Flow FX Picker">
+                  <button id="btnFXFlowZoom" type="button" class="chip-btn chip-xs" data-fx="flow_zoom_blur">Flow Zoom Blur</button>
+                  <button id="btnFXFlowWhip" type="button" class="chip-btn chip-xs" data-fx="flow_crisp_whip">Flow Crisp Whip</button>
+                  <button id="btnFXFlowPiP" type="button" class="chip-btn chip-xs" data-fx="flow_pip_card">Feathered PiP Card</button>
+                  <button id="btnFXFlowGhost" type="button" class="chip-btn chip-xs" data-fx="flow_ghost_fade">Silky Ghost Fade</button>
+                  <button id="btnFXFlowSpin" type="button" class="chip-btn chip-xs chip-span-2" data-fx="flow_spin_tilt">Clean Spin Tilt (±22°)</button>
+                </div>
+              </div>
+
+              <div id="fxPresetBlock" class="field-block hidden">
+                <div class="slider-head">
+                  <span class="opt-label">Transition .ffx Pool</span>
+                  <div class="card-head-right">
+                    <button id="btnFXPoolToggle" type="button" class="mini-pill active">Trans Pool</button>
+                    <span id="txtFXPresetCount" class="count-pill">0</span>
+                    <button id="btnRefreshFXPresets" type="button" class="icon-btn icon-btn-sm" title="Refresh transition .ffx pool">↻</button>
+                  </div>
+                </div>
+                <div id="fxPresetList" class="preset-chip-grid scroll-compact"></div>
+              </div>
+
+              <div class="cta-row">
+                <button id="btnApplyFX" type="button" class="btn btn-primary" title="Apply Pro Mixtape transitions cleanly in one UndoGroup">
+                  <span class="btn-spinner hidden" id="fxApplySpinner"></span>
+                  <span>Apply Transitions</span>
+                </button>
+                <button id="btnClearFX" type="button" class="btn btn-ghost">Clear FX</button>
+              </div>
+
+              <details class="glass-accordion inner-accordion">
+                <summary class="accordion-head"><span>Advanced Settings</span></summary>
+                <div class="accordion-body">
+                  <div class="field-block">
+                    <span class="opt-label">Engine</span>
+                    <div class="segmented segmented-pill" role="group" aria-label="FX Source Mode">
+                      <button id="btnFXSrcBuiltin" type="button" class="seg-btn active" data-src="builtin">Built-in</button>
+                      <button id="btnFXSrcPresets" type="button" class="seg-btn" data-src="presets">My .ffx</button>
+                      <button id="btnFXSrcHybrid" type="button" class="seg-btn" data-src="hybrid">Hybrid</button>
+                    </div>
+                  </div>
+                  <div class="field-block">
+                    <span class="opt-label">Scope</span>
+                    <div class="segmented segmented-pill" role="group" aria-label="FX Scope">
+                      <button id="btnFXScopeAuto" type="button" class="seg-btn active" data-scope="auto4">Auto 4</button>
+                      <button id="btnFXScopeAll" type="button" class="seg-btn" data-scope="all">All Cuts</button>
+                      <button id="btnFXScopeSel" type="button" class="seg-btn" data-scope="selected">Selected</button>
+                    </div>
+                  </div>
+                  <label class="check-row compact-check">
+                    <input type="checkbox" id="chkFXBeatFlashes" checked />
+                    <span>Beat White Flashes (4f Overlay · 55% → 0%)</span>
+                  </label>
+                  <label class="check-row compact-check">
+                    <input type="checkbox" id="chkFXBlockyCut" />
+                    <span>Blocky Cut (opt-in · 68×38 · 2f max)</span>
+                  </label>
+                  <div id="fxSummaryBox" class="info-banner">
+                    <div id="txtFXSummary" class="summary-main">2-Half Mixtape Transitions · Shutter 180° + Reflect</div>
+                    <div id="txtFXSub" class="summary-sub">Whip L/R/U/D, Zoom Slam, Spin Whip, PiP Pop-Up, Circle Portal, Diagonal Split.</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 5. STYLE TAB (CC | TEXT) ===================== -->
+      <section id="tabStyle" class="tab-view hidden" role="tabpanel" data-active-sub="cc">
+        <div class="subtab-bar">
+          <div id="styleSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Style Mode">
+            <button id="btnSubCC" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="cc">Color / CC</button>
+            <button id="btnSubText" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="text">Text &amp; Lyrics</button>
+          </div>
+        </div>
+
+        <!-- STYLE > CC SUB-VIEW -->
+        <div id="tabCC" class="sub-view is-active-sub" data-sub-panel="cc">
+          <div class="bento-grid bento-two">
+            <div class="glass-card panel-card">
+              <div class="card-head">
+                <span>Auto Pro CC</span>
+                <span id="pillCCMeta" class="engine-pill">PB_AutoCC</span>
+              </div>
+
+              <div class="card-body">
+                <div class="field-block">
+                  <span class="opt-label">Grade Style</span>
+                  <div class="cc-style-grid" role="group" aria-label="CC Style">
+                    <button id="btnCCStyleAuto" type="button" class="chip-btn chip-span-2 active" data-style="auto">✦ Auto (Smart)</button>
+                    <button id="btnCCStyleDynamic3Phase" type="button" class="chip-btn chip-span-2" data-style="dynamic_3phase">✦ Dynamic 3-Phase CC Arc (Dark → Mood → Bloom)</button>
+                    <button id="btnCCStyleSmoothAnime" type="button" class="chip-btn" data-style="smooth_anime_hd">✦ Smooth Anime HD</button>
+                    <button id="btnCCStyleMMVCrimson" type="button" class="chip-btn" data-style="mmv_ink_crimson">🔥 MMV Ink + Crimson</button>
+                    <button id="btnCCStylePhonk" type="button" class="chip-btn" data-style="dark_phonk">Dark Phonk</button>
+                    <button id="btnCCStyleAnime" type="button" class="chip-btn" data-style="cinematic_anime">Cinematic Anime</button>
+                    <button id="btnCCStyleVHS" type="button" class="chip-btn" data-style="pro_vhs">Pro VHS</button>
+                    <button id="btnCCStyleManga" type="button" class="chip-btn" data-style="manga_contrast">Manga Crisp</button>
+                  </div>
+                </div>
+
+                <div class="cta-row">
+                  <button id="btnGenerateCC" type="button" class="btn btn-primary">
+                    <span class="btn-spinner hidden" id="ccApplySpinner"></span>
+                    <span>Generate Auto CC</span>
+                  </button>
+                  <button id="btnRemoveCC" type="button" class="btn btn-ghost">Remove</button>
+                </div>
+
+                <div id="ccSummaryBox" class="info-banner hidden">
+                  <div id="txtCCSummary" class="summary-main"></div>
+                  <div id="txtCCSub" class="summary-sub"></div>
+                </div>
+
+                <details class="glass-accordion inner-accordion">
+                  <summary class="accordion-head"><span>Fine-Tune Grade</span></summary>
+                  <div class="accordion-body">
+                    <div class="slider-row">
+                      <div class="slider-head">
+                        <label for="rngCCStrength">Strength</label>
+                        <span id="valCCStrength" class="slider-val">75%</span>
+                      </div>
+                      <input type="range" id="rngCCStrength" min="0" max="100" step="1" value="75" />
+                    </div>
+
+                    <div class="cc-toggles-row">
+                      <label class="toggle-pill toggle-pill-accent toggle-flex">
+                        <input type="checkbox" id="chkCCGlow" />
+                        <span>Bloom</span>
+                      </label>
+                      <label class="toggle-pill toggle-pill-accent toggle-flex">
+                        <input type="checkbox" id="chkCCVignette" checked />
+                        <span>Vignette</span>
+                      </label>
+                      <label class="toggle-pill toggle-pill-accent toggle-flex">
+                        <input type="checkbox" id="chkCCGrain" checked />
+                        <span>Grain</span>
+                      </label>
+                    </div>
+
+                    <div class="glitch-row">
+                      <label class="toggle-pill toggle-pill-accent">
+                        <input type="checkbox" id="chkCCGlitch" />
+                        <span>Blocky Glitch</span>
+                      </label>
+                      <div class="segmented segmented-pill glitch-mode-seg" role="group" aria-label="Glitch Timing">
+                        <button id="btnCCGlitchCuts" type="button" class="seg-btn active" data-glitch-mode="cuts">On Cuts</button>
+                        <button id="btnCCGlitchConst" type="button" class="seg-btn" data-glitch-mode="constant">Subtle</button>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- My Looks / CC Preset (.ffx) -->
+            <div class="preset-card cc-preset-card glass-card">
+              <div class="card-head">
+                <span>My Looks (.ffx)</span>
+                <div class="card-head-right">
+                  <button id="btnCCFilterToggle" type="button" class="mini-pill active">CC Filter</button>
+                  <span id="txtCCPresetCount" class="count-pill">0</span>
+                </div>
+              </div>
+              <div class="cc-preset-search-row">
+                <input type="text" id="inpCCPresetSearch" class="search-input search-input-sm" placeholder="Filter MBL / CC .ffx presets…" autocomplete="off" />
+                <button id="btnRefreshCCPresets" type="button" class="icon-btn icon-btn-sm" title="Refresh indexed .ffx presets">↻</button>
+              </div>
+              <div id="ccPresetList" class="scroll-list scroll-compact"></div>
+              <div class="cc-preset-foot">
+                <button id="btnApplyCCPreset" type="button" class="btn btn-apply btn-full" disabled>
+                  <span class="btn-spinner hidden" id="ccPresetSpinner"></span>
+                  <span id="txtApplyCCPreset">Apply .ffx to PB_AutoCC</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STYLE > TEXT SUB-VIEW -->
+        <div id="tabText" class="sub-view hidden" data-sub-panel="text" hidden>
+          <div class="segmented segmented-pill shake-mode-bar" role="tablist" aria-label="Text Engine Mode">
+            <button id="btnTextModeFFX" type="button" class="seg-btn active" role="tab" aria-selected="true" data-text-mode="ffx">✦ My Text Presets (.ffx)</button>
+            <button id="btnTextModeBuiltin" type="button" class="seg-btn" role="tab" aria-selected="false" data-text-mode="builtin">Built-in Styles</button>
+          </div>
+
+          <div class="bento-grid bento-two">
+            <div class="bento-col">
+              <div id="textFFXPane" class="sub-pane">
+                <div class="preset-card text-ffx-card glass-card">
+                  <div class="card-head">
+                    <span>My Text Presets (.ffx)</span>
+                    <div class="card-head-right">
+                      <button id="btnTextPoolToggle" type="button" class="mini-pill active">Text Pool</button>
+                      <span id="txtTextFFXCount" class="count-pill">0</span>
+                    </div>
+                  </div>
+                  <div class="cc-preset-search-row">
+                    <input type="text" id="inpTextFFXSearch" class="search-input search-input-sm" placeholder="Filter text / title / glow .ffx…" autocomplete="off" />
+                    <button id="btnRefreshTextFFX" type="button" class="icon-btn icon-btn-sm" title="Refresh indexed .ffx presets">↻</button>
+                  </div>
+                  <div class="selected-preset-strip text-sel-strip">
+                    <span class="opt-label">Picked</span>
+                    <span id="txtTextFFXSelected" class="selected-preset-name muted">Pick 1–2 .ffx (Anim + Look)</span>
+                    <button id="btnClearTextFFXSel" type="button" class="link-btn" disabled>Clear</button>
+                  </div>
+                  <div id="textFFXList" class="scroll-list scroll-compact"></div>
+                  <div class="cc-preset-foot">
+                    <button id="btnApplyTextFFX" type="button" class="btn btn-primary btn-full" disabled>
+                      <span class="btn-spinner hidden" id="textFFXApplySpinner"></span>
+                      <span>Apply .ffx to Selected Text</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="textBuiltinPane" class="sub-pane hidden">
+                <div class="glass-card panel-card">
+                  <div class="card-head">
+                    <span>Built-in Text Styles</span>
+                    <span class="engine-pill">Native AE</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="field-block">
+                      <span class="opt-label">Style</span>
+                      <div class="cc-style-grid" role="group" aria-label="Text Style Look">
+                        <button id="btnTxtStyleDotted" type="button" class="chip-btn chip-xs chip-span-2 active" data-text-style="dotted_gradient">✦ Dotted Gradient (Halftone)</button>
+                        <button id="btnTxtStyleNeon" type="button" class="chip-btn chip-xs" data-text-style="neon_cyber">Neon Cyber</button>
+                        <button id="btnTxtStyleChrome" type="button" class="chip-btn chip-xs" data-text-style="chrome_metallic">Chrome / Metallic</button>
+                        <button id="btnTxtStyleManga" type="button" class="chip-btn chip-xs" data-text-style="manga_punch">Manga Punch</button>
+                        <button id="btnTxtStyleClean" type="button" class="chip-btn chip-xs" data-text-style="clean_glow">Clean Glow</button>
+                        <button id="btnTxtStyleSubPill" type="button" class="chip-btn chip-xs" data-text-style="anime_sub_pill">✦ Subtitle Pill</button>
+                        <button id="btnTxtStyleSerifHook" type="button" class="chip-btn chip-xs" data-text-style="editorial_serif_hook">✦ Editorial Serif</button>
+                        <button id="btnTxtStyleDualCote" type="button" class="chip-btn chip-xs" data-text-style="dual_kinetic_cote">✦ Dual Kinetic (COTE)</button>
+                        <button id="btnTxtStyleGrungeMada" type="button" class="chip-btn chip-xs" data-text-style="grunge_impact_mada">💥 Grunge Impact (MADA)</button>
+                        <button id="btnTxtStyleCondensedSerif" type="button" class="chip-btn chip-xs chip-span-2" data-text-style="condensed_gradient_serif">✦ Condensed Gradient Serif (MMV Hook)</button>
+                      </div>
+                    </div>
+
+                    <button id="btnApplyTextPreset" type="button" class="btn btn-primary btn-full">
+                      <span class="btn-spinner hidden" id="textApplySpinner"></span>
+                      <span>Apply Built-in to Selected</span>
+                    </button>
+
+                    <details class="glass-accordion inner-accordion">
+                      <summary class="accordion-head"><span>Palette &amp; Animation</span></summary>
+                      <div class="accordion-body">
+                        <div class="field-block">
+                          <span class="opt-label">Color Palette</span>
+                          <div class="palette-grid" role="group" aria-label="Text Color Palette">
+                            <button id="btnPalCyanViolet" type="button" class="pal-btn active" data-palette="cyan_violet">
+                              <span class="pal-swatch" style="background:linear-gradient(135deg,#00e5ff,#9b5cff)"></span>
+                              <span>Cyan/Vio</span>
+                            </button>
+                            <button id="btnPalCrimsonGold" type="button" class="pal-btn" data-palette="crimson_gold">
+                              <span class="pal-swatch" style="background:linear-gradient(135deg,#ff2e55,#ffb800)"></span>
+                              <span>Crim/Gld</span>
+                            </button>
+                            <button id="btnPalIceBlue" type="button" class="pal-btn" data-palette="ice_blue">
+                              <span class="pal-swatch" style="background:linear-gradient(135deg,#d8f6ff,#2b7cff)"></span>
+                              <span>Ice/Blue</span>
+                            </button>
+                            <button id="btnPalWhiteSilver" type="button" class="pal-btn" data-palette="white_silver">
+                              <span class="pal-swatch" style="background:linear-gradient(135deg,#ffffff,#8e9cb2)"></span>
+                              <span>Wht/Slv</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="field-block">
+                          <span class="opt-label">In / Out Animation</span>
+                          <div class="chip-grid chip-grid-2" role="group" aria-label="Text Animation Presets">
+                            <button id="btnTxtPopSlam" type="button" class="chip-btn chip-xs active" data-preset="pop_slam">Pop Slam</button>
+                            <button id="btnTxtBlurFade" type="button" class="chip-btn chip-xs" data-preset="blur_fade">Blur Fade</button>
+                            <button id="btnTxtSlideL" type="button" class="chip-btn chip-xs" data-preset="slide_whip_l">Slide Whip L</button>
+                            <button id="btnTxtSlideR" type="button" class="chip-btn chip-xs" data-preset="slide_whip_r">Slide Whip R</button>
+                            <button id="btnTxtGlitch" type="button" class="chip-btn chip-xs" data-preset="glitch_flicker">Glitch Flicker</button>
+                            <button id="btnTxtTracking" type="button" class="chip-btn chip-xs" data-preset="tracking_expand">Tracking Expand</button>
+                            <button id="btnTxtSkew" type="button" class="chip-btn chip-xs" data-preset="skew_slash">Skew Slash</button>
+                            <button id="btnTxtElastic" type="button" class="chip-btn chip-xs" data-preset="elastic_drop">Elastic Drop</button>
+                            <button id="btnTxtZoomPunch" type="button" class="chip-btn chip-xs" data-preset="zoom_punch">Zoom Punch</button>
+                            <button id="btnTxtWaveRise" type="button" class="chip-btn chip-xs" data-preset="wave_rise">Wave Rise</button>
+                          </div>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lyrics -> Beats -->
+            <div class="glass-card panel-card lyrics-card">
+              <div class="card-head">
+                <span>Lyrics → Beats</span>
+                <div class="card-head-right">
+                  <span id="pillLyricsMode" class="engine-pill">Pick .ffx</span>
+                  <span class="head-sub">Size</span>
+                  <input type="number" id="inpLyricFontSize" class="mini-num-input" min="20" max="240" step="2" value="72" aria-label="Lyric Font Size" />
+                </div>
+              </div>
+              <div class="card-body">
+                <textarea id="txtLyricsInput" class="lyrics-textarea" rows="4" placeholder="Paste lyric lines (one line per beat marker)&#10;Applies your picked .ffx or Built-in style per lyric…"></textarea>
+                <div class="cta-row">
+                  <button id="btnGenerateLyrics" type="button" class="btn btn-apply" style="flex:1">
+                    <span class="btn-spinner hidden" id="lyricsApplySpinner"></span>
+                    <span>Generate Lyrics</span>
+                  </button>
+                  <button id="btnClearLyrics" type="button" class="btn btn-ghost">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 6. TOOLS TAB (PRESETS | SCENES | SFX) ===================== -->
+      <section id="tabTools" class="tab-view hidden" role="tabpanel" data-active-sub="presets">
+        <div class="subtab-bar">
+          <div id="toolsSubTabBar" class="segmented segmented-pill" role="tablist" aria-label="Tools Mode">
+            <button id="btnSubPresets" type="button" class="seg-btn active" role="tab" aria-selected="true" data-sub="presets">Presets (.ffx)</button>
+            <button id="btnSubScenes" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="scenes">Scenes &amp; Twixtor</button>
+            <button id="btnSubSFX" type="button" class="seg-btn" role="tab" aria-selected="false" data-sub="sfx">SFX</button>
+          </div>
+        </div>
+
+        <!-- TOOLS > PRESETS SUB-VIEW -->
+        <div id="tabPresets" class="sub-view is-active-sub" data-sub-panel="presets">
+          <div class="preset-toolbar">
+            <input type="text" id="inpPresetSearch" class="search-input search-input-sm" placeholder="Search .ffx name or subfolder…" autocomplete="off" />
+            <button id="btnRefreshPresets" type="button" class="icon-btn icon-btn-sm" title="Refresh User Presets">↻</button>
+            <button id="btnAddPresetFolder" type="button" class="mini-btn add-folder-btn" title="Add custom .ffx preset folder">+ Folder</button>
+          </div>
+
+          <div id="presetFoldersRow" class="folders-row hidden"></div>
+
+          <div class="pool-filter-bar" role="group" aria-label="Smart Preset Pools">
+            <button id="btnPoolAll" type="button" class="mini-pill active">All (0)</button>
+            <button id="btnPoolShake" type="button" class="mini-pill">Shake (0)</button>
+            <button id="btnPoolTrans" type="button" class="mini-pill">Trans (0)</button>
+            <button id="btnPoolText" type="button" class="mini-pill">Text (0)</button>
+            <button id="btnPoolCC" type="button" class="mini-pill">CC (0)</button>
+          </div>
+
+          <div class="bento-grid bento-two">
+            <div class="preset-card catalog-card glass-card">
+              <div class="card-head">
+                <span>User Presets <span class="head-sub">(Tag roles)</span></span>
+                <span id="txtPresetCount" class="count-pill">0</span>
+              </div>
+              <div id="presetCatalogList" class="scroll-list scroll-compact"></div>
+            </div>
+
+            <div class="bento-col">
+              <div class="preset-card stack-card glass-card">
+                <div class="card-head">
+                  <span>Apply Stack</span>
+                  <div class="card-head-right">
+                    <span id="txtStackCount" class="count-pill">0</span>
+                    <button id="btnClearStack" type="button" class="link-btn" disabled>Clear</button>
+                  </div>
+                </div>
+                <div id="presetStackList" class="scroll-list scroll-compact stack-list"></div>
+                <div class="preset-footer-inner">
+                  <button id="btnApplyPresets" type="button" class="btn btn-primary btn-full" disabled>
+                    <span class="btn-spinner hidden" id="presetApplySpinner"></span>
+                    <span>Apply to Selected</span>
+                  </button>
+
+                  <details class="glass-accordion inner-accordion">
+                    <summary class="accordion-head"><span>Advanced Timing</span></summary>
+                    <div class="accordion-body">
+                      <div class="preset-options-row">
+                        <div class="opt-pair">
+                          <span class="opt-label">Order</span>
+                          <div class="segmented segmented-xs segmented-pill">
+                            <button id="btnOrderBelow" type="button" class="seg-btn active">Below</button>
+                            <button id="btnOrderAbove" type="button" class="seg-btn">Above</button>
+                          </div>
+                        </div>
+                        <div class="opt-pair">
+                          <span class="opt-label">Anchor</span>
+                          <div class="segmented segmented-xs segmented-pill">
+                            <button id="btnAnchorCTI" type="button" class="seg-btn active">CTI</button>
+                            <button id="btnAnchorIn" type="button" class="seg-btn">Layer In</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="preset-options-row">
+                        <div class="opt-pair opt-pair-full">
+                          <span class="opt-label">Keyframes</span>
+                          <div class="segmented segmented-xs segmented-pill" role="group" aria-label="Preset Keyframe Timing">
+                            <button id="btnPresetFitLayer" type="button" class="seg-btn active">Fit to Layer</button>
+                            <button id="btnPresetOrigTiming" type="button" class="seg-btn">Original</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOLS > SCENES SUB-VIEW -->
+        <div id="tabScenes" class="sub-view hidden" data-sub-panel="scenes" hidden>
+          <div class="bento-grid bento-two">
+            <div class="scene-card glass-card">
+              <div class="card-head">
+                <span>1 · Detect Cuts</span>
+                <button id="pillFfmpeg" type="button" class="ffmpeg-pill ffmpeg-miss" title="Click to locate ffmpeg.exe">Checking FFmpeg…</button>
+              </div>
+
+              <div class="scene-card-body">
+                <div class="slider-pair">
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="rngSceneThresh">Sensitivity</label>
+                      <span id="valSceneThresh" class="slider-val">0.32</span>
+                    </div>
+                    <input type="range" id="rngSceneThresh" min="10" max="70" step="2" value="32" />
+                  </div>
+
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="rngMinSceneLen">Min Length</label>
+                      <span id="valMinSceneLen" class="slider-val">0.40s</span>
+                    </div>
+                    <input type="range" id="rngMinSceneLen" min="15" max="200" step="5" value="40" />
+                  </div>
+                </div>
+
+                <div class="cta-row">
+                  <button id="btnDetectFfmpeg" type="button" class="btn btn-primary">
+                    <span class="btn-spinner hidden" id="sceneDetectSpinner"></span>
+                    <span>Detect (FFmpeg)</span>
+                  </button>
+                  <button id="btnDetectMarkers" type="button" class="btn btn-ghost">Markers / AE</button>
+                  <button id="btnCancelDetect" type="button" class="btn btn-danger-sm hidden">Cancel</button>
+                </div>
+
+                <div id="sceneSummaryBox" class="scene-summary summary-idle">
+                  <div id="txtSceneSummary" class="summary-main">Select a video layer and detect cuts.</div>
+                  <div id="txtSceneSub" class="summary-sub">Pre-comps will be laid out side-by-side in Step 2.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene-card glass-card">
+              <div class="card-head">
+                <span>2 · Build &amp; Twixtor</span>
+                <span class="engine-pill">Zero Leak</span>
+              </div>
+
+              <div class="scene-card-body">
+                <div class="field-block">
+                  <span class="opt-label">Twixtor Mode</span>
+                  <select id="selSceneTwixtorMode" class="glass-select" aria-label="Twixtor Mode">
+                    <option value="frame_num" selected>Frame Num (Recommended — Drag/Alt-Drag to Beats)</option>
+                    <option value="speed">Speed % (Velocity Graph)</option>
+                    <option value="time_remap">Time Remap Only (No Twixtor)</option>
+                  </select>
+                </div>
+
+                <div class="field-block">
+                  <span class="opt-label">Trim Cut Edge</span>
+                  <div class="segmented segmented-pill" role="group" aria-label="Trim Cut Edge">
+                    <button id="btnTrimEdge0" type="button" class="seg-btn" data-trim="0">0f Exact</button>
+                    <button id="btnTrimEdge1" type="button" class="seg-btn active" data-trim="1">1f Safe</button>
+                    <button id="btnTrimEdge2" type="button" class="seg-btn" data-trim="2">2f Strict</button>
+                  </div>
+                </div>
+
+                <div class="scene-checks">
+                  <label id="rowSceneFlowVel" class="check-row compact-check">
+                    <input type="checkbox" id="chkSceneFlowVelocity" />
+                    <span>Flow Velocity S-Curve (Fast → Slow → Fast)</span>
+                  </label>
+                  <label id="rowSceneSpeedKeys" class="check-row compact-check hidden">
+                    <input type="checkbox" id="chkSceneSpeedKeys" checked />
+                    <span>Starter Speed % Keyframes (100% start + end)</span>
+                  </label>
+                  <label id="rowSceneTimeRemap" class="check-row compact-check">
+                    <input type="checkbox" id="chkSceneTimeRemap" />
+                    <span>Enable AE Time Remap (OFF when Twixtor active)</span>
+                  </label>
+                  <label class="check-row compact-check">
+                    <input type="checkbox" id="chkSceneMuteAudio" checked />
+                    <span>Mute Source Audio inside scene pre-comps</span>
+                  </label>
+                </div>
+
+                <button id="btnBuildScenes" type="button" class="btn btn-apply btn-full" disabled>
+                  <span class="btn-spinner hidden" id="sceneBuildSpinner"></span>
+                  <span>Build Pre-Comps</span>
+                </button>
+              </div>
+            </div>
+
+            <details class="glass-card glass-accordion bento-span-2">
+              <summary class="accordion-head">
+                <span>3 · Loop / Headbop on Beats</span>
+                <span class="engine-pill">Time Remap</span>
+              </summary>
+              <div class="scene-card-body">
+                <div class="field-block">
+                  <span class="opt-label">Repeat Count</span>
+                  <div class="segmented segmented-pill" role="group" aria-label="Headbop Repeat Count">
+                    <button id="btnLoopCount2" type="button" class="seg-btn" data-count="2">2x</button>
+                    <button id="btnLoopCount3" type="button" class="seg-btn" data-count="3">3x</button>
+                    <button id="btnLoopCount4" type="button" class="seg-btn active" data-count="4">4x</button>
+                    <button id="btnLoopCountAuto" type="button" class="seg-btn" data-count="auto">Auto Beats</button>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <span class="opt-label">Loop Mode</span>
+                  <div class="segmented segmented-pill" role="group" aria-label="Headbop Loop Mode">
+                    <button id="btnLoopModeForward" type="button" class="seg-btn" data-lmode="forward">Forward Loop</button>
+                    <button id="btnLoopModePingPong" type="button" class="seg-btn active" data-lmode="pingpong">Ping-Pong</button>
+                  </div>
+                </div>
+
+                <label class="check-row compact-check">
+                  <input type="checkbox" id="chkLoopStepZoom" checked />
+                  <span>Auto Beat Step Zoom (1.0 → 0.88 → 0.76…)</span>
+                </label>
+
+                <button id="btnApplyHeadbop" type="button" class="btn btn-primary btn-full">
+                  <span class="btn-spinner hidden" id="headbopSpinner"></span>
+                  <span>Place Headbop on Beats</span>
+                </button>
+
+                <div id="txtHeadbopSummary" class="summary-sub">Select a short clip/pre-comp in AE, then snap repeats onto Hard Beats.</div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- TOOLS > SFX SUB-VIEW -->
+        <div id="tabSFX" class="sub-view hidden" data-sub-panel="sfx" hidden>
+          <div class="glass-card panel-card">
+            <div class="card-head">
+              <span>Automatic SFX Engine</span>
+              <div class="card-head-right">
+                <span id="txtSFXCount" class="count-pill">18 Built-in</span>
+                <button id="btnSFXRescan" type="button" class="icon-btn icon-btn-sm" title="Rescan built-in &amp; custom SFX library">↻</button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="field-block">
+                <span class="opt-label">SFX Library Folder</span>
+                <div class="sfx-folder-strip">
+                  <span id="txtSFXCustomFolder" class="selected-preset-name muted">Built-in Pro Pack (assets/sfx/)</span>
+                  <button id="btnSFXPickFolder" type="button" class="mini-btn">+ Folder</button>
+                  <button id="btnSFXClearFolder" type="button" class="mini-btn" disabled>Reset</button>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="rngSFXGain">Master SFX Gain</label>
+                  <span id="valSFXGain" class="slider-val">-5 dB</span>
+                </div>
+                <input type="range" id="rngSFXGain" min="-18" max="0" step="1" value="-5" />
+              </div>
+
+              <div class="field-block">
+                <span class="opt-label">Intensity</span>
+                <div class="segmented segmented-pill" role="group" aria-label="SFX Intensity">
+                  <button id="btnSFXIntMin" type="button" class="seg-btn" data-intensity="minimal">Minimal</button>
+                  <button id="btnSFXIntBal" type="button" class="seg-btn active" data-intensity="balanced">Balanced</button>
+                  <button id="btnSFXIntAgg" type="button" class="seg-btn" data-intensity="aggressive">Aggressive</button>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button id="btnSFXAutoPlace" type="button" class="btn btn-primary">
+                  <span class="btn-spinner hidden" id="sfxApplySpinner"></span>
+                  <span>Auto-Place SFX on Comp</span>
+                </button>
+                <button id="btnSFXClear" type="button" class="btn btn-ghost">Clear SFX</button>
+              </div>
+
+              <div class="field-block">
+                <span class="opt-label">Quick Drop at CTI (Peak-Aligned)</span>
+                <div class="sfx-quick-grid">
+                  <button id="btnSFXDropRiser" type="button" class="chip-btn chip-xs">⬆ Riser</button>
+                  <button id="btnSFXDropImpact" type="button" class="chip-btn chip-xs">💥 Drop Boom</button>
+                  <button id="btnSFXDropWhoosh" type="button" class="chip-btn chip-xs">💨 Whoosh</button>
+                  <button id="btnSFXDropGlitch" type="button" class="chip-btn chip-xs">⚡ Glitch</button>
+                  <button id="btnSFXDropHit" type="button" class="chip-btn chip-xs">🎯 Hit</button>
+                  <button id="btnSFXDropReverse" type="button" class="chip-btn chip-xs">↩ Reverse</button>
+                </div>
+              </div>
+
+              <div id="sfxSummaryBox" class="info-banner">
+                <div id="txtSFXSummary" class="summary-main">Peak-Aligned WAV SFX · Label 13 above Aether_Song</div>
+                <div id="txtSFXSub" class="summary-sub">Riser + Drop Boom on Drop · Whoosh / Glitch / Hit on cuts (anti-spam).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Persistent 4-Pill Bottom Glass Dock (Zero Clipping / Overflow at 320px–600px) -->
+    <footer class="bottom-dock">
+      <div id="quickCompBar" class="dock-pill glass-pill" role="toolbar" aria-label="Aether Quick Dock">
+        <button id="btnDockAnchor" type="button" class="dock-btn" title="Center Anchor Point (compensated)">Anchor</button>
+        <button id="btnQuickCompEach" type="button" class="dock-btn" title="Pre-compose each selected layer trimmed">Comp Each</button>
+        <button id="btnQuickCompAll" type="button" class="dock-btn" title="Pre-compose all selected layers into one trimmed comp">Comp All</button>
+        <button id="btnQuickDecomp" type="button" class="dock-btn dock-btn-accent" title="Un-precompose selected pre-comp layer(s)">Decomp</button>
+      </div>
+      <div id="statusBar" class="status-line status-info" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText" class="status-text">Aether ready.</span>
+      </div>
+    </footer>
+
+    <!-- Settings Drawer -->
+    <div id="settingsBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="settingsDrawer" class="settings-drawer hidden" aria-label="Aether Settings">
+      <div class="drawer-header">
+        <h2>Aether Settings</h2>
+        <button id="btnCloseSettings" type="button" class="icon-btn" title="Close Settings">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="setting-group">
+          <div class="setting-title-row">
+            <label class="setting-label">Hard Beat (Clip Cut)</label>
+            <span id="lblHardColorName" class="color-name-tag">#1 Red</span>
+          </div>
+          <div id="gridHardColors" class="swatch-grid"></div>
+          <div class="input-row">
+            <label for="inpHardComment">Comment</label>
+            <input type="text" id="inpHardComment" maxlength="64" placeholder="Hard Beat" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-title-row">
+            <label class="setting-label">Normal Beat (Effect Hit)</label>
+            <span id="lblNormalColorName" class="color-name-tag">#9 Green</span>
+          </div>
+          <div id="gridNormalColors" class="swatch-grid"></div>
+          <div class="input-row">
+            <label for="inpNormalComment">Comment</label>
+            <input type="text" id="inpNormalComment" maxlength="64" placeholder="Beat" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Marker Behavior</label>
+          <label class="check-row">
+            <input type="checkbox" id="chkReplacePrevious" checked />
+            <span>Replace previous beat markers (keeps user markers)</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkSnapFrames" checked />
+            <span>Snap markers to composition frame rate</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chkCodecFallback" checked />
+            <span>Fallback to AE Convert Audio on unsupported codecs</span>
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <button id="btnClearMarkers" type="button" class="btn btn-danger-outline" title="Delete previously placed Aether beat markers from AE target">Clear Beat Markers in AE</button>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btnResetSettings" type="button" class="btn btn-ghost">Reset</button>
+        <button id="btnSaveSettings" type="button" class="btn btn-primary">Done</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/dsp.js"></script>
+  <script src="js/editorCanvas.js"></script>
+  <script src="js/autoV2.js"></script>
+  <script src="js/hub.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/shake.js"></script>
+  <script src="js/zoom.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/cc.js"></script>
+  <script src="js/text.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
